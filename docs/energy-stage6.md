@@ -1,0 +1,9 @@
+# Stage 6 — energy and charging management
+
+Two separate models: the original frozen abstract-energy experiments remain untouched; the new energy module uses joules and seconds. It is a deliberately scaled, assumed battery (capacity 1200 J, reserve 120 J), not a measured battery or chemistry model. Parked robots in the sequential mission scheduler are powered off. For active robots assume electronics load 5 W, rolling expenditure 40 J/m, and nominal straight speed 0.25 m/s: one metre takes four seconds and costs 5×4+40=60 J. The charger supplies 25 W minus 5 W electronics load, net 20 J/s, capped by capacity. A direct route is preferred if the reserve remains intact; otherwise preflight the route to the exclusive dock and onward to the goal. No movement is started if either energy precondition fails. Other robots are static obstacles. Charging is simulated in the grid model, not an electrically coupled Gazebo battery.
+
+The telemetry estimator separately integrates actual Gazebo ground-truth pose intervals: E=5Δt+40Δdistance+4|Δyaw| (J; radian turning cost is an assumed coefficient). It is an estimated consumption, not measured electrical draw. The original stage-4 movement and stage-5 sensor checks run unchanged. This estimate cannot establish battery calibration or optimal scheduling.
+
+Acceptance: preserve every existing test; seven deterministic mission cases, independent conservation checks, exact reserve boundary, charge saturation, dock exclusivity, inaccessible dock, insufficient capacity, numeric reference 300 J → 180 J → 1200 J → 900 J in 79 s, invalid telemetry and deliberate accounting tamper. Actual pose trace must contain at least 100 samples and yield positive independently bounded estimates for both robots.
+
+Run `python energy_experiments.py`; for telemetry run the stage-6 workflow. The original 1080-run studies and acceptance contract are not modified.
