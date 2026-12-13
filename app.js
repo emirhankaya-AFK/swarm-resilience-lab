@@ -25,7 +25,7 @@ function validate(d){
 function options(el,values){el.replaceChildren(...values.map((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v;return o;}));}
 function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='Play';}
 function draw(){
-  if(!r)return;const t=Number($('time').value),f=r.trace[t],g=s.grid,c=$('map'),dpr=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);const size=Math.min((w-16)/g.width,(h-16)/g.height),ox=(w-g.width*size)/2,oy=(h-g.height*size)/2;
+  if(!r)return;const t=Number($('time').value),f=r.trace[t],g=s.grid,c=$('map'),dpr=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(w<=16||h<=16)return;c.width=w*dpr;c.height=h*dpr;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);const size=Math.min((w-16)/g.width,(h-16)/g.height),ox=(w-g.width*size)/2,oy=(h-g.height*size)/2;
   for(let y=0;y<g.height;y++)for(let x=0;x<g.width;x++){ctx.strokeStyle='#2e4158';ctx.strokeRect(ox+x*size,oy+y*size,size,size);}
   for(const [x,y] of g.walls){ctx.fillStyle='#4e617b';ctx.fillRect(ox+x*size+1,oy+y*size+1,Math.max(0,size-2),Math.max(0,size-2));}
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold '+Math.max(8,Math.min(14,size*.24))+'px system-ui';
@@ -42,7 +42,7 @@ $('scenario').onchange=selectScenario;$('policy').onchange=selectReport;$('time'
 $('play').onclick=()=>{if(!r||!r.ticks)return;if(timer!==null){stop();return;}if(Number($('time').value)>=r.ticks)$('time').value=0;draw();$('play').textContent='Pause';timer=setInterval(()=>{const next=Number($('time').value)+1;if(next>r.ticks){stop();return;}$('time').value=next;draw();if(next===r.ticks)stop();},400);};
 $('upload').onchange=async()=>{const id=++loadId,f=$('upload').files[0];if(!f)return;finishWorker();try{if(f.size>5_000_000)throw Error('Maximum file size is 5 MB.');const d=JSON.parse(await f.text());if(id===loadId)load(d);}catch(e){if(id===loadId)$('status').textContent='Import rejected: '+e.message;}};
 $('export').onclick=()=>{if(!r)return;const url=URL.createObjectURL(new Blob([JSON.stringify({schema_version:1,scenarios:[s],selected_policy:r.policy,scenario:s.name,grid:s.grid,tasks:s.tasks,report:r},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='swarm-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-window.addEventListener('resize',draw);fetch('demo.json').then(x=>{if(!x.ok)throw Error('Missing replay');return x.json();}).then(d=>{if(!loadId)load(d);}).catch(e=>{if(!loadId)$('status').textContent=e.message+'; run python experiments.py or import results.';});
+window.addEventListener('resize',draw);new ResizeObserver(()=>draw()).observe($('map'));fetch('demo.json').then(x=>{if(!x.ok)throw Error('Missing replay');return x.json();}).then(d=>{if(!loadId)load(d);}).catch(e=>{if(!loadId)$('status').textContent=e.message+'; run python experiments.py or import results.';});
 
 $('reset').onclick=()=>{stop();$('time').value=0;draw();};
 let worker=null,jobTimer=null;

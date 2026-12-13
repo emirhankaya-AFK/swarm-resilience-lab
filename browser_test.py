@@ -75,6 +75,13 @@ class BrowserTests(unittest.TestCase):
         self.page.locator('#export').focus()
         with self.page.expect_download() as d:self.page.keyboard.press('Enter')
         self.assertEqual(json.loads(d.value.path().read_text())['schema_version'],1)
+    def test_transient_canvas_size(self):
+        self.page.locator('#map').evaluate("c=>c.style.display='none'")
+        self.page.locator('#reset').click()
+        self.page.locator('#map').evaluate("c=>c.style.display='block'")
+        expect(self.page.locator('#map')).to_be_visible()
+        self.page.locator('#reset').click()
+        self.assertTrue(self.page.locator('#map').evaluate('c=>c.width>16&&c.height>16&&c.getContext("2d").getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)'))
     def test_actual_ui_screenshot(self):
         self.page.locator('#calculate').click()
         expect(self.page.locator('#editor-status')).to_have_text('Computed locally: all three policies.',timeout=12000)
