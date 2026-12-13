@@ -39,3 +39,13 @@ class EnergyTests(unittest.TestCase):
         self.assertAlmostEqual(r["total_j"],5+40+2*math.pi)
     def test_telemetry_invalid_clock(self):
         with self.assertRaises(ValueError):estimate([{"sim_ns":0,"poses":[[0,0,0]]}]*2)
+    def test_occupied_dock_cannot_be_reused(self):
+        r=run_mission(Grid(32,3),[(0,0),(2,0)],[(7,0),(31,2)],[300,120],(2,0))
+        self.assertEqual(r["outcomes"],[{"robot":1,"status":"insufficient_capacity"},{"robot":0,"status":"dock_unavailable"}])
+        self.assertEqual(len(r["trace"]),1)
+        self.assertTrue(verify_energy(Grid(32,3),r))
+    def test_occupied_dock_can_be_freed(self):
+        r=run_mission(Grid(8,3),[(0,0),(2,0)],[(7,0),(7,2)],[300,120],(2,0))
+        self.assertEqual([x["status"] for x in r["outcomes"]],["completed","completed"])
+        self.assertEqual([x["robot"] for x in r["trace"] if x["kind"]=="charge"],[1,0])
+        self.assertTrue(verify_energy(Grid(8,3),r))

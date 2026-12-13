@@ -7,3 +7,5 @@ The telemetry estimator separately integrates actual Gazebo ground-truth pose in
 Acceptance: preserve every existing test; seven deterministic mission cases, independent conservation checks, exact reserve boundary, charge saturation, dock exclusivity, inaccessible dock, insufficient capacity, numeric reference 300 J → 180 J → 1200 J → 900 J in 79 s, invalid telemetry and deliberate accounting tamper. Actual pose trace must contain at least 100 samples and yield positive independently bounded estimates for both robots.
 
 Run `python energy_experiments.py`; for telemetry run the stage-6 workflow. The original 1080-run studies and acceptance contract are not modified.
+
+First test run 49172674747 exposed a fixture error: the robot occupying the dock could legitimately charge and leave, so the dock was not blocked. The corrected blocked-dock fixture places that robot's target beyond full battery range and requires both the occupant's capacity failure and the other robot's dock failure. The original fixture is retained as a separate positive dock-release test. No reserve, capacity, charging or regression acceptance limit was changed.

@@ -10,7 +10,7 @@ def run():
         ("reserve_boundary",Grid(8,3),[(0,0)],[(7,0)],[240],(2,0),"completed"),
         ("dock_out_of_range",Grid(8,3),[(0,0)],[(7,0)],[239],(2,0),"dock_out_of_range"),
         ("two_robots_shared_dock",Grid(8,3),[(0,0),(0,2)],[(7,0),(7,2)],[360,360],(2,1),"completed"),
-        ("blocked_dock",Grid(8,3),[(0,0),(2,0)],[(7,0),(7,2)],[300,120],(2,0),"dock_unavailable"),
+        ("blocked_dock",Grid(32,3),[(0,0),(2,0)],[(7,0),(31,2)],[300,120],(2,0),"dock_unavailable"),
         ("insufficient_capacity",Grid(32,1),[(0,0)],[(31,0)],[300],(1,0),"insufficient_capacity"),
     ]
     reports=[]
