@@ -59,6 +59,8 @@ The default sweep covers 72 policy runs on 7×7 grids, using 2–5 robots, three
 
 See [ROS interface and runtime instructions](docs/ros-stage3.md) and [supplementary CBS resource sensitivity protocol](docs/sensitivity-v2.md). The [frozen acceptance contract](docs/v2-acceptance.md) and original experiment protocol are unchanged.
 
+See [Gazebo warehouse physics and acceptance criteria](docs/gazebo-stage4.md).
+
 ## Verification
 
 Run the unit tests and regenerate the replay. CI verifies that the committed replay is reproducible, executes the seeded sweep, and runs Chromium smoke tests. The workflow artifact contains both replay files. For local browser tests:
