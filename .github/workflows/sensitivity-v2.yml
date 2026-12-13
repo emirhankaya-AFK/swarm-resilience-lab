@@ -2,6 +2,11 @@ name: Supplementary CBS limits
 on:
   push:
     branches: [v2-stage-3-ros]
+    paths:
+      - sensitivity_v2.py
+      - planner.py
+      - scale_v2.py
+      - audit_v2.py
   workflow_dispatch:
 permissions:
   contents: read

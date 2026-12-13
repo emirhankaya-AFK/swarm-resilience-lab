@@ -26,3 +26,5 @@ CI launches the node as a separate process, starts the headless probe world and 
 Reference documentation:
 - https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html
 - https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Static-Broadcaster-Py.html
+
+The first stage-3 CI attempt (49168715215) stopped before runtime validation: the unauthenticated GitHub releases/latest endpoint returned HTTP 403. The installer now pins ros2-apt-source 1.3.0, the version actually installed by the successful environment probe; no runtime assertion was removed or relaxed.
