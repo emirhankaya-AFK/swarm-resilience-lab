@@ -1,5 +1,9 @@
 name: Research validation
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches-ignore: [v2-ros-gazebo-probe]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
