@@ -61,6 +61,8 @@ See [ROS interface and runtime instructions](docs/ros-stage3.md) and [supplement
 
 See [Gazebo warehouse physics and acceptance criteria](docs/gazebo-stage4.md).
 
+See [instrumented robot and sensor verification](docs/gazebo-stage5.md).
+
 ## Verification
 
 Run the unit tests and regenerate the replay. CI verifies that the committed replay is reproducible, executes the seeded sweep, and runs Chromium smoke tests. The workflow artifact contains both replay files. For local browser tests:
