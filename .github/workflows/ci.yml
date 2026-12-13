@@ -20,6 +20,10 @@ jobs:
       - run: python benchmark.py --seed 2026 --cases 24 --output benchmark-results.json
       - run: python scale_v2.py --output scale-v2-results.json
       - run: python energy_experiments.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/web_planner.test.mjs
       - run: python -m pip install playwright==1.57.0
       - run: python -m playwright install --with-deps chromium
       - run: python browser_test.py
@@ -32,4 +36,5 @@ jobs:
             audit-results.json
             scale-v2-results.json
             energy-results.json
+            swarm-interface.png
           retention-days: 7

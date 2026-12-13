@@ -14,7 +14,7 @@ python experiments.py
 python -m http.server 8000
 ```
 
-Open http://localhost:8000. The repository includes the generated four-scenario replay, so the static viewer can also be hosted directly. The web viewer replays computed JSON experiment traces rather than executing a planner in the browser. Play, seek, switch scenarios/policies, import full experiment JSON and export the selected report.
+Open http://localhost:8000. The repository includes the generated four-scenario replay, so the static viewer can also be hosted directly. The web viewer replays computed JSON experiment traces and runs bounded local planning in a Web Worker for user-defined scenarios. Play, seek, switch scenarios/policies, import full experiment JSON and export the selected report.
 
 ## Architecture
 
@@ -66,6 +66,8 @@ See [instrumented robot and sensor verification](docs/gazebo-stage5.md).
 See [energy accounting and exclusive charging](docs/energy-stage6.md).
 
 See [simulation fault injection and recovery interlock](docs/fault-stage7.md).
+
+See [interactive browser planner and acceptance tests](docs/web-stage8.md).
 
 ## Verification
 
