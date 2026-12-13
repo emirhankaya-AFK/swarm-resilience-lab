@@ -19,3 +19,7 @@ Inspected references:
 - https://gazebosim.org/api/sim/8/headless_rendering.html — EGL and software rendering support.
 - https://gazebosim.org/api/sim/8/classgz_1_1sim_1_1systems_1_1JointStatePublisher.html — joint state output.
 - https://gazebosim.org/api/sim/8/classgz_1_1sim_1_1systems_1_1DiffDrive.html — wheel-odometry and TF topics.
+
+## First-run regression and model correction
+
+[Run 49171160874](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/runs/49171160874) passed stage-4 motion (minimum separation 0.204 m) and all four initial LiDAR reference checks but failed odometry at 0.150277 m and 0.139863 rad for robot 1. The acceptance tolerance is unchanged. The cylinder collision tread can create multiple or offset contact points during differential turns. For the instrumented model only, use a rounded spherical contact approximation at the same axle, preserving wheel radius, inertia, cylinder visual and the 0.25 m envelope. This is a model correction hypothesis, not a validated conclusion until the identical tests pass. The original stage-4 plain model and prior evidence are unchanged. Diagnostic failures now print both measured and estimated poses.

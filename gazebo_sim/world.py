@@ -56,6 +56,12 @@ def robot(world,i,cell,sensors=False):
         n=f"{side}_wheel";wheel=add(m,"link",name=n);pose(wheel,0,y,-.055,-1.57079632679)
         inertia(wheel,.25,.00044,.00044,.0008)
         shape(wheel,"cylinder",{"radius":WHEEL_RADIUS,"length":.035},"0.12 0.12 0.12 1")
+        if sensors:
+            # Rounded tread contact keeps the contact point at the axle's lateral centre.
+            # Preserve wheel visual, mass, radius and conservative footprint.
+            contact=wheel.find("collision/geometry")
+            contact.remove(contact.find("cylinder"))
+            add(add(contact,"sphere"),"radius",WHEEL_RADIUS)
         joint=add(m,"joint",name=f"{side}_joint",type="revolute")
         add(joint,"parent","chassis");add(joint,"child",n)
         axis=add(joint,"axis");add(axis,"xyz","0 1 0",expressed_in="__model__")

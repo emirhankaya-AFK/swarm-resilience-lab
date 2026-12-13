@@ -22,3 +22,11 @@ class SensorMathTests(unittest.TestCase):
         for s in instrumented.findall(".//sensor"):
             self.assertEqual(s.findtext("ray/scan/horizontal/samples"),"361")
             self.assertEqual(s.findtext("update_rate"),"10")
+    def test_rounded_wheel_contact_preserves_radius_and_envelope(self):
+        from gazebo_sim.world import WHEEL_RADIUS,WHEEL_SEPARATION,FOOTPRINT
+        w=ET.fromstring(build_world(True))
+        for name in ("left_wheel","right_wheel"):
+            for link in w.findall(f".//link[@name='{name}']"):
+                self.assertEqual(float(link.findtext("collision/geometry/sphere/radius")),WHEEL_RADIUS)
+                self.assertEqual(float(link.findtext("visual/geometry/cylinder/radius")),WHEEL_RADIUS)
+        self.assertLessEqual(WHEEL_SEPARATION/2+WHEEL_RADIUS,FOOTPRINT+1e-12)

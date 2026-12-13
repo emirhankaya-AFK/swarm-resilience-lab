@@ -84,7 +84,7 @@ def main():
             actual=relative_pose(origins[i],g);estimated=relative_pose(odom_origins[i],o)
             ep,ey=pose_error(actual,estimated)
             tp,ty=pose_error(o,xyz(tr.translation,tr.rotation))
-            assert ep<=ODOM_POS_TOL and ey<=ODOM_YAW_TOL,f"Odometry error robot {i}: {ep}, {ey}"
+            assert ep<=ODOM_POS_TOL and ey<=ODOM_YAW_TOL,f"Odometry error robot {i}: {ep}, {ey}; actual={actual}, estimated={estimated}, sync_ns={abs(gs-ts)}"
             assert tp<=TF_POS_TOL and ty<=TF_YAW_TOL,f"TF/odometry mismatch robot {i}: {tp}, {ty}"
             last_stamp[i]=ts
             rows[i].append({"stamp_ns":ts,"sync_delta_ns":abs(gs-ts),"ground_truth_relative":actual,
