@@ -1,0 +1,24 @@
+name: Supplementary CBS limits
+on:
+  push:
+    branches: [v2-stage-3-ros]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sensitivity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python sensitivity_v2.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cbs-resource-sensitivity
+          path: sensitivity-v2-results.json
+          retention-days: 7

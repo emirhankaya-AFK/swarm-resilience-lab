@@ -1,0 +1,72 @@
+name: ROS stage 3 integration
+on:
+  push:
+    branches: [main, v2-stage-3-ros]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ROS_DOMAIN_ID: '71'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      GZ_PARTITION: swarm-environment-probe
+      LANG: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install official ROS 2 Jazzy and Gazebo Harmonic packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y curl software-properties-common
+          sudo add-apt-repository -y universe
+          version=$(curl --fail --silent --show-error --retry 3 https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | /usr/bin/python3 -c 'import json,sys;print(json.load(sys.stdin)["tag_name"])')
+          curl --fail --location --retry 3 -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${version}/ros2-apt-source_${version}.noble_all.deb"
+          sudo dpkg -i /tmp/ros2-apt-source.deb
+          sudo apt-get update
+          sudo apt-get install -y ros-jazzy-ros-base ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge
+          dpkg-query -W ros-jazzy-ros-base ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge ros2-apt-source
+      - name: Verify actual ROS transport and advancing Gazebo simulation clock
+        shell: bash
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          test "$ROS_DISTRO" = jazzy
+          gz sim --versions | tee /tmp/swarm-gz-version.log
+          grep -Eq '(^|[^0-9])8\.[0-9]+' /tmp/swarm-gz-version.log
+          gz sim -s -r -v 3 probes/environment.sdf > /tmp/swarm-gz-probe.log 2>&1 &
+          gz_pid=$!
+          bridge_pid=''
+          cleanup() {
+            if [ -n "$bridge_pid" ]; then kill "$bridge_pid" 2>/dev/null || true; fi
+            kill "$gz_pid" 2>/dev/null || true
+            wait "$gz_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          sleep 3
+          kill -0 "$gz_pid"
+          ros2 run ros_gz_bridge parameter_bridge '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock' > /tmp/swarm-bridge-probe.log 2>&1 &
+          bridge_pid=$!
+          timeout 45 /usr/bin/python3 probes/ros_environment.py
+          /usr/bin/python3 -m ros_integration.coordinator > /tmp/swarm-coordinator-probe.log 2>&1 &
+          coordinator_pid=$!
+          trap 'kill "$coordinator_pid" 2>/dev/null || true; cleanup' EXIT
+          timeout 120 /usr/bin/python3 -m ros_integration.test_transport
+          kill -0 "$coordinator_pid"
+          kill -0 "$gz_pid"
+          kill -0 "$bridge_pid"
+      - name: Preserve environment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ros-stage3-evidence
+          path: |
+            /tmp/swarm-*-probe.log
+            ros-stage3-evidence.json
+          if-no-files-found: ignore
+          retention-days: 7

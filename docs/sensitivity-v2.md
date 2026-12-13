@@ -1,0 +1,5 @@
+# Supplementary CBS resource-limit experiment
+
+The original 1,080-run study, acceptance contract, code and results are unchanged. This separate fixed-goal experiment reuses all 180 planner cases from the frozen generator, with the identical horizon and endpoints. Before execution, the additional factorial is fixed at 350/1000 ms and 150/600 CBS high-level nodes. Priority is rerun at both deadlines as a reference. Total 1,080 additional attempts, rotated configuration order, independent path validation, all failures retained. Report marginal changes in solved count, paired status transitions and p50/p95 wall time. Check for contradictions between a CBS infeasible verdict and a validated priority solution at the same horizon; any such case requires investigation, not silent removal. Hardware timing variability can affect wall-deadline outcomes. This is a resource sensitivity test, not a claim of universal CBS superiority.
+
+Run: python sensitivity_v2.py. The raw artifact is sensitivity-v2-results.json.
