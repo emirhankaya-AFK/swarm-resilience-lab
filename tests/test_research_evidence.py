@@ -13,3 +13,11 @@ class EvidenceTests(unittest.TestCase):
         p=Path("docs");s=(p/"academic-report.md").read_text()
         for f in ("source-ledger.md","evidence/verified-summary.json","evidence/results.svg"):
             self.assertIn(f,s);self.assertTrue((p/f).is_file())
+    def test_external_evidence(self):
+        d=json.loads(Path("docs/evidence/external-summary.json").read_text())
+        self.assertEqual(sum(v["attempts"] for v in d["summary"].values()),48)
+        self.assertEqual({x["map"] for x in d["datasets"]},{"empty-16-16","random-32-32-10"})
+        for x in d["datasets"]:
+            self.assertRegex(x["map_sha256"],r"^[0-9a-f]{64}$")
+            self.assertRegex(x["scenario_sha256"],r"^[0-9a-f]{64}$")
+        self.assertEqual(d["provenance"]["run"],49179561764)

@@ -1,0 +1,57 @@
+{
+  "protocol": {
+    "horizon": 128,
+    "deadline_s": 0.35,
+    "cbs_nodes": 150,
+    "movement": "four-neighbor",
+    "selection": "first 3 numbered random files; first 2/4/8/12 rows"
+  },
+  "summary": {
+    "cbs": {
+      "attempts": 24,
+      "solved": 24,
+      "outcomes": {
+        "solved": 24
+      },
+      "p50_ms": 2.6756525,
+      "p95_ms": 29.17721689999998
+    },
+    "priority": {
+      "attempts": 24,
+      "solved": 24,
+      "outcomes": {
+        "solved": 24
+      },
+      "p50_ms": 6.739587,
+      "p95_ms": 25.194406899999997
+    }
+  },
+  "datasets": [
+    {
+      "map": "empty-16-16",
+      "map_url": "https://movingai.com/benchmarks/mapf/empty-16-16.map.zip",
+      "scenario_url": "https://movingai.com/benchmarks/mapf/empty-16-16.map-scen-random.zip",
+      "map_sha256": "246bdf4731693a5d7320823b305132fb57a64aa760bf01d1b683b047af769c96",
+      "scenario_sha256": "e4f369e7a53c67f8901bd7d3529cdaf7ca0c9d80d02f9654585d95d7bf27b772",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "map": "random-32-32-10",
+      "map_url": "https://movingai.com/benchmarks/mapf/random-32-32-10.map.zip",
+      "scenario_url": "https://movingai.com/benchmarks/mapf/random-32-32-10.map-scen-random.zip",
+      "map_sha256": "85677076f12905358affac79c7b2eaff2b5adfeced12e1cdbe8df997448590e2",
+      "scenario_sha256": "ad9dea86d9da286f26b16dee54a7c10da362fef6e69e66f144e6938829f229ae",
+      "size": [
+        32,
+        32
+      ]
+    }
+  ],
+  "provenance": {
+    "run": 49179561764,
+    "commit": "dd8df940c0bad59749420e2f3a1c89bb60dd06ac"
+  }
+}

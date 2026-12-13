@@ -52,7 +52,7 @@ The original frozen protocol and raw result links remain separate from resource 
 
 ![Comparison of recorded fixed-goal and mission completion counts](evidence/results.svg)
 
-External benchmark subset: protocol is fixed in external_benchmark.py, independent of the frozen study; its result and archive hashes must be appended from the successful run before this report is accepted. It uses four-neighbor motion and does not compare published octile distances to unit-cost routes.
+External benchmark subset: [run 49179561764](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/runs/49179561764) completed 48 attempts on the official empty-16-16 and random-32-32-10 maps. Both policies solved 24/24 cases. CBS p50/p95 = 2.68/29.18 ms; priority = 6.74/25.19 ms. The result does not generalize to the whole benchmark. All input archive SHA-256 fingerprints, URLs and protocol are recorded in [external-summary.json](evidence/external-summary.json). Four-neighbor motion is used; published octile distances are not compared to our unit-cost routes. Raw per-case results are retained in the linked CI artifact.
 
 ## 5. Interpretation and limitations
 
