@@ -1,0 +1,47 @@
+name: Public Pages release verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [v2-stage-10-release, main]
+    paths: [docs/live-ready.json]
+permissions:
+  contents: read
+  pages: read
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SWARM_TEST_URL: https://emirhankaya-afk.github.io/swarm-resilience-lab/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify actual public build revision and file hashes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/emirhankaya-AFK/swarm-resilience-lab/commits/main --jq .sha > expected-main.txt
+          gh api repos/emirhankaya-AFK/swarm-resilience-lab/pages/builds/latest > pages-build.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path("pages-build.json").read_text())
+          expected=Path("expected-main.txt").read_text().strip()
+          assert p["status"]=="built" and p["commit"]==expected, (p["status"],p["commit"],expected)
+          print("PAGES_BUILD_REVISION=PASS "+expected)
+          PY
+          python verify_static.py
+      - run: python -m pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python browser_test.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-public-release-evidence
+          path: |
+            expected-main.txt
+            pages-build.json
+            release-static-evidence.json
+            swarm-interface.png
+          retention-days: 7

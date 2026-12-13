@@ -71,6 +71,8 @@ See [interactive browser planner and acceptance tests](docs/web-stage8.md).
 
 See [academic technical report](docs/academic-report.md) and [source ledger](docs/source-ledger.md).
 
+See [release acceptance and Pages setup](docs/release-stage10.md). Public deployment is not yet verified.
+
 ## Verification
 
 Run the unit tests and regenerate the replay. CI verifies that the committed replay is reproducible, executes the seeded sweep, and runs Chromium smoke tests. The workflow artifact contains both replay files. For local browser tests:

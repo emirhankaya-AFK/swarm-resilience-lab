@@ -16,3 +16,6 @@ warehouse-energy-evidence.json
 warehouse-fault-evidence.json
 swarm-interface.png
 external-benchmark-results.json
+release-static-evidence.json
+pages-build.json
+expected-main.txt

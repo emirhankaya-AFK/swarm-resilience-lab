@@ -1,4 +1,4 @@
-import json,unittest
+import json,unittest,os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
@@ -18,7 +18,9 @@ class BrowserTests(unittest.TestCase):
         self.context=self.browser.new_context(accept_downloads=True,viewport={'width':1280,'height':900})
         self.addCleanup(self.context.close);self.page=self.context.new_page();self.errors=[]
         self.page.on('pageerror',lambda e:self.errors.append(str(e)))
-        self.page.goto(f'http://127.0.0.1:{self.server.server_port}/')
+        url=os.environ.get('SWARM_TEST_URL') or f'http://127.0.0.1:{self.server.server_port}/'
+        if os.environ.get('SWARM_TEST_URL') and url!='https://emirhankaya-afk.github.io/swarm-resilience-lab/':raise ValueError('Unexpected live test URL')
+        self.page.goto(url)
         expect(self.page.locator('#completed')).to_have_text('2 / 2')
     def tearDown(self):self.assertEqual(self.errors,[])
     def test_policy(self):
