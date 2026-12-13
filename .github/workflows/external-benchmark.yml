@@ -1,0 +1,25 @@
+name: External Moving AI benchmark
+on:
+  push:
+    branches: [v2-stage-9-research]
+    paths: [external_benchmark.py, planner.py, audit_v2.py, scale_v2.py, .github/workflows/external-benchmark.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python external_benchmark.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: external-benchmark-evidence
+          path: external-benchmark-results.json
+          retention-days: 7

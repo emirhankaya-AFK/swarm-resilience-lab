@@ -69,6 +69,8 @@ See [simulation fault injection and recovery interlock](docs/fault-stage7.md).
 
 See [interactive browser planner and acceptance tests](docs/web-stage8.md).
 
+See [academic technical report](docs/academic-report.md) and [source ledger](docs/source-ledger.md).
+
 ## Verification
 
 Run the unit tests and regenerate the replay. CI verifies that the committed replay is reproducible, executes the seeded sweep, and runs Chromium smoke tests. The workflow artifact contains both replay files. For local browser tests:
@@ -81,7 +83,7 @@ python browser_test.py
 
 ## Limitations
 
-Discrete grid, perfect localization, synchronized ticks, one instantaneous stop and simplified energy units. No physical safety certification, battery chemistry, charging dynamics, ROS integration, continuous vehicle dynamics or hardware validation. Bounded planning failure is not proof of global infeasibility. Small designed experiments do not establish statistical superiority or field performance. Follow-on research: larger randomized studies, communication delays, realistic dynamics and hardware-in-the-loop validation.
+Discrete grid, perfect localization, synchronized ticks, one instantaneous stop and simplified energy units. The ROS/Gazebo tests are simulation-only; no physical safety certification, calibrated battery chemistry, electrically coupled charging or hardware validation. Bounded planning failure is not proof of global infeasibility. Small designed experiments do not establish statistical superiority or field performance. Follow-on research: larger randomized studies, communication delays, realistic dynamics and hardware-in-the-loop validation.
 
 CBS is established: Sharon et al., *Conflict-based search for optimal multi-agent pathfinding*, Artificial Intelligence 219 (2015), DOI: 10.1016/j.artint.2014.11.006. No claim of inventing CBS or globally optimal fault recovery.
 

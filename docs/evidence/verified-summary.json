@@ -1,0 +1,947 @@
+{
+  "audit": {
+    "oracle": {
+      "cbs_optimum": 144,
+      "priority_valid": 144,
+      "oracle_cases": 144,
+      "priority_suboptimal": 12
+    },
+    "assignment_cases": 24,
+    "outcomes": {
+      "cbs": {
+        "completed": 16,
+        "task_reassignment_infeasible": 3,
+        "assignment_infeasible": 5
+      },
+      "priority": {
+        "completed": 16,
+        "task_reassignment_infeasible": 3,
+        "assignment_infeasible": 5
+      }
+    },
+    "failures": [
+      {
+        "case": 7,
+        "policy": "cbs",
+        "status": "task_reassignment_infeasible",
+        "category": "transfer_blocked",
+        "candidates": [
+          {
+            "robot": 0,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          },
+          {
+            "robot": 1,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          },
+          {
+            "robot": 3,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          }
+        ]
+      },
+      {
+        "case": 7,
+        "policy": "priority",
+        "status": "task_reassignment_infeasible",
+        "category": "transfer_blocked",
+        "candidates": [
+          {
+            "robot": 0,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          },
+          {
+            "robot": 1,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          },
+          {
+            "robot": 3,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          }
+        ]
+      },
+      {
+        "case": 9,
+        "policy": "cbs",
+        "status": "task_reassignment_infeasible",
+        "category": "transfer_blocked",
+        "candidates": [
+          {
+            "robot": 1,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          }
+        ]
+      },
+      {
+        "case": 9,
+        "policy": "priority",
+        "status": "task_reassignment_infeasible",
+        "category": "transfer_blocked",
+        "candidates": [
+          {
+            "robot": 1,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          }
+        ]
+      },
+      {
+        "case": 10,
+        "policy": "cbs",
+        "status": "assignment_infeasible",
+        "category": "unreachable_matching",
+        "reachable_matchings": 0,
+        "energy_feasible_matchings": 0
+      },
+      {
+        "case": 10,
+        "policy": "priority",
+        "status": "assignment_infeasible",
+        "category": "unreachable_matching",
+        "reachable_matchings": 0,
+        "energy_feasible_matchings": 0
+      },
+      {
+        "case": 12,
+        "policy": "cbs",
+        "status": "task_reassignment_infeasible",
+        "category": "transfer_blocked",
+        "candidates": [
+          {
+            "robot": 0,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          },
+          {
+            "robot": 1,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          },
+          {
+            "robot": 3,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          },
+          {
+            "robot": 4,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          }
+        ]
+      },
+      {
+        "case": 12,
+        "policy": "priority",
+        "status": "task_reassignment_infeasible",
+        "category": "transfer_blocked",
+        "candidates": [
+          {
+            "robot": 0,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          },
+          {
+            "robot": 1,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          },
+          {
+            "robot": 3,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          },
+          {
+            "robot": 4,
+            "distance": null,
+            "energy_feasible": false,
+            "within_horizon": false
+          }
+        ]
+      },
+      {
+        "case": 19,
+        "policy": "cbs",
+        "status": "assignment_infeasible",
+        "category": "unreachable_matching",
+        "reachable_matchings": 0,
+        "energy_feasible_matchings": 0
+      },
+      {
+        "case": 19,
+        "policy": "priority",
+        "status": "assignment_infeasible",
+        "category": "unreachable_matching",
+        "reachable_matchings": 0,
+        "energy_feasible_matchings": 0
+      },
+      {
+        "case": 21,
+        "policy": "cbs",
+        "status": "assignment_infeasible",
+        "category": "unreachable_matching",
+        "reachable_matchings": 0,
+        "energy_feasible_matchings": 0
+      },
+      {
+        "case": 21,
+        "policy": "priority",
+        "status": "assignment_infeasible",
+        "category": "unreachable_matching",
+        "reachable_matchings": 0,
+        "energy_feasible_matchings": 0
+      },
+      {
+        "case": 22,
+        "policy": "cbs",
+        "status": "assignment_infeasible",
+        "category": "unreachable_matching",
+        "reachable_matchings": 0,
+        "energy_feasible_matchings": 0
+      },
+      {
+        "case": 22,
+        "policy": "priority",
+        "status": "assignment_infeasible",
+        "category": "unreachable_matching",
+        "reachable_matchings": 0,
+        "energy_feasible_matchings": 0
+      },
+      {
+        "case": 24,
+        "policy": "cbs",
+        "status": "assignment_infeasible",
+        "category": "unreachable_matching",
+        "reachable_matchings": 0,
+        "energy_feasible_matchings": 0
+      },
+      {
+        "case": 24,
+        "policy": "priority",
+        "status": "assignment_infeasible",
+        "category": "unreachable_matching",
+        "reachable_matchings": 0,
+        "energy_feasible_matchings": 0
+      }
+    ]
+  },
+  "scale": {
+    "planner": {
+      "summary": {
+        "policies": {
+          "cbs": {
+            "attempts": 180,
+            "successes": 87,
+            "timeouts": 8,
+            "verified_traces": 87,
+            "p50_ms": 20.746156499999998,
+            "p95_ms": 304.13946784999996,
+            "outcomes": {
+              "solved": 87,
+              "search_limit": 39,
+              "infeasible_within_horizon": 46,
+              "timeout": 8
+            },
+            "diagnostics": {
+              "solved": 87,
+              "search_limit": 39,
+              "infeasible_within_horizon": 46,
+              "wall_deadline": 8
+            },
+            "mean_solved_cost": 142.27586206896552,
+            "mean_solved_makespan": 28.563218390804597
+          },
+          "priority": {
+            "attempts": 180,
+            "successes": 132,
+            "timeouts": 0,
+            "verified_traces": 132,
+            "p50_ms": 9.0471795,
+            "p95_ms": 60.54727434999996,
+            "outcomes": {
+              "solved": 132,
+              "priority_failure": 48
+            },
+            "diagnostics": {
+              "solved": 132,
+              "priority_failure": 48
+            },
+            "mean_solved_cost": 182.5,
+            "mean_solved_makespan": 29.189393939393938
+          }
+        },
+        "paired": {
+          "cbs_minus_priority": {
+            "success_difference": {
+              "n": 180,
+              "mean": -0.25,
+              "ci95": [
+                -0.3111111111111111,
+                -0.18333333333333332
+              ]
+            },
+            "elapsed_ms_difference": {
+              "n": 180,
+              "mean": 49.69580049444444,
+              "ci95": [
+                38.91413375902778,
+                62.44263755208333
+              ]
+            },
+            "both_successful": 87,
+            "cbs_only": 0,
+            "other_only": 45,
+            "cost_difference_both_solved": {
+              "n": 87,
+              "mean": -2.7471264367816093,
+              "ci95": [
+                -4.402298850574713,
+                -1.45948275862069
+              ]
+            },
+            "makespan_difference_both_solved": {
+              "n": 87,
+              "mean": 0.011494252873563218,
+              "ci95": [
+                -0.08045977011494253,
+                0.12643678160919541
+              ]
+            }
+          }
+        }
+      },
+      "held_out": {
+        "policies": {
+          "cbs": {
+            "attempts": 36,
+            "successes": 17,
+            "timeouts": 2,
+            "verified_traces": 17,
+            "p50_ms": 17.009864,
+            "p95_ms": 315.60184925,
+            "outcomes": {
+              "solved": 17,
+              "infeasible_within_horizon": 9,
+              "search_limit": 8,
+              "timeout": 2
+            },
+            "diagnostics": {
+              "solved": 17,
+              "infeasible_within_horizon": 9,
+              "search_limit": 8,
+              "wall_deadline": 2
+            },
+            "mean_solved_cost": 142.05882352941177,
+            "mean_solved_makespan": 28.705882352941178
+          },
+          "priority": {
+            "attempts": 36,
+            "successes": 27,
+            "timeouts": 0,
+            "verified_traces": 27,
+            "p50_ms": 8.035363,
+            "p95_ms": 55.776356,
+            "outcomes": {
+              "solved": 27,
+              "priority_failure": 9
+            },
+            "diagnostics": {
+              "solved": 27,
+              "priority_failure": 9
+            },
+            "mean_solved_cost": 197.4814814814815,
+            "mean_solved_makespan": 30.85185185185185
+          }
+        },
+        "paired": {
+          "cbs_minus_priority": {
+            "success_difference": {
+              "n": 36,
+              "mean": -0.2777777777777778,
+              "ci95": [
+                -0.4166666666666667,
+                -0.1388888888888889
+              ]
+            },
+            "elapsed_ms_difference": {
+              "n": 36,
+              "mean": 61.11647613888889,
+              "ci95": [
+                28.494257952777776,
+                94.07066150208333
+              ]
+            },
+            "both_successful": 17,
+            "cbs_only": 0,
+            "other_only": 10,
+            "cost_difference_both_solved": {
+              "n": 17,
+              "mean": -2.411764705882353,
+              "ci95": [
+                -5.060294117647058,
+                -0.17647058823529413
+              ]
+            },
+            "makespan_difference_both_solved": {
+              "n": 17,
+              "mean": 0,
+              "ci95": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "mission": {
+      "summary": {
+        "policies": {
+          "cbs": {
+            "attempts": 240,
+            "successes": 138,
+            "timeouts": 0,
+            "verified_traces": 240,
+            "p50_ms": 4.765575,
+            "p95_ms": 19.588776399999997,
+            "outcomes": {
+              "task_reassignment_infeasible": 21,
+              "completed": 138,
+              "assignment_infeasible": 79,
+              "search_limit": 1,
+              "energy_reserve_stop": 1
+            },
+            "diagnostics": {
+              "transfer_energy": 19,
+              "completed": 138,
+              "energy_filtered_matching": 35,
+              "search_limit": 1,
+              "unreachable_matching": 44,
+              "energy_reserve_stop": 1,
+              "transfer_blocked": 2
+            },
+            "credited_tasks": 927,
+            "total_tasks": 1434,
+            "fault_injected": 159,
+            "full_after_fault": 137
+          },
+          "priority": {
+            "attempts": 240,
+            "successes": 139,
+            "timeouts": 0,
+            "verified_traces": 240,
+            "p50_ms": 6.4048169999999995,
+            "p95_ms": 26.84527074999999,
+            "outcomes": {
+              "task_reassignment_infeasible": 20,
+              "completed": 139,
+              "assignment_infeasible": 79,
+              "energy_reserve_stop": 2
+            },
+            "diagnostics": {
+              "transfer_energy": 18,
+              "completed": 139,
+              "energy_filtered_matching": 35,
+              "unreachable_matching": 44,
+              "energy_reserve_stop": 2,
+              "transfer_blocked": 2
+            },
+            "credited_tasks": 934,
+            "total_tasks": 1434,
+            "fault_injected": 160,
+            "full_after_fault": 138
+          },
+          "stop": {
+            "attempts": 240,
+            "successes": 1,
+            "timeouts": 0,
+            "verified_traces": 240,
+            "p50_ms": 3.5580439999999998,
+            "p95_ms": 14.77076915,
+            "outcomes": {
+              "fault_stop": 159,
+              "assignment_infeasible": 79,
+              "search_limit": 1,
+              "completed": 1
+            },
+            "diagnostics": {
+              "fault_stop": 159,
+              "energy_filtered_matching": 35,
+              "search_limit": 1,
+              "unreachable_matching": 44,
+              "completed": 1
+            },
+            "credited_tasks": 201,
+            "total_tasks": 1434,
+            "fault_injected": 159,
+            "full_after_fault": 0
+          }
+        },
+        "paired": {
+          "cbs_minus_priority": {
+            "success_difference": {
+              "n": 240,
+              "mean": -0.004166666666666667,
+              "ci95": [
+                -0.0125,
+                0
+              ]
+            },
+            "elapsed_ms_difference": {
+              "n": 240,
+              "mean": -1.1727219458333331,
+              "ci95": [
+                -2.163502714791667,
+                0.42514335604166664
+              ]
+            },
+            "both_successful": 138,
+            "cbs_only": 0,
+            "other_only": 1,
+            "credited_task_fraction_difference": {
+              "n": 240,
+              "mean": -0.0036458333333333334,
+              "ci95": [
+                -0.0125,
+                0.0010546874999999881
+              ]
+            },
+            "ticks_difference_both_completed": {
+              "n": 138,
+              "mean": 0.007246376811594203,
+              "ci95": [
+                -0.021739130434782608,
+                0.043478260869565216
+              ]
+            },
+            "energy_difference_both_completed": {
+              "n": 138,
+              "mean": -0.7971014492753623,
+              "ci95": [
+                -1.7103260869565218,
+                -0.014311594202898716
+              ]
+            }
+          },
+          "cbs_minus_stop": {
+            "success_difference": {
+              "n": 240,
+              "mean": 0.5708333333333333,
+              "ci95": [
+                0.5,
+                0.6333333333333333
+              ]
+            },
+            "elapsed_ms_difference": {
+              "n": 240,
+              "mean": 3.1087639208333333,
+              "ci95": [
+                1.5679390357291667,
+                5.297711120833333
+              ]
+            },
+            "both_successful": 1,
+            "cbs_only": 137,
+            "other_only": 0,
+            "credited_task_fraction_difference": {
+              "n": 240,
+              "mean": 0.5097222222222222,
+              "ci95": [
+                0.4539930555555556,
+                0.561462673611111
+              ]
+            },
+            "ticks_difference_both_completed": {
+              "n": 1,
+              "mean": 0,
+              "ci95": [
+                0,
+                0
+              ]
+            },
+            "energy_difference_both_completed": {
+              "n": 1,
+              "mean": 0,
+              "ci95": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      },
+      "held_out": {
+        "policies": {
+          "cbs": {
+            "attempts": 78,
+            "successes": 39,
+            "timeouts": 0,
+            "verified_traces": 78,
+            "p50_ms": 4.498661,
+            "p95_ms": 16.644949549999982,
+            "outcomes": {
+              "completed": 39,
+              "assignment_infeasible": 30,
+              "energy_reserve_stop": 1,
+              "task_reassignment_infeasible": 8
+            },
+            "diagnostics": {
+              "completed": 39,
+              "unreachable_matching": 15,
+              "energy_filtered_matching": 15,
+              "energy_reserve_stop": 1,
+              "transfer_energy": 7,
+              "transfer_blocked": 1
+            },
+            "credited_tasks": 274,
+            "total_tasks": 462,
+            "fault_injected": 47,
+            "full_after_fault": 38
+          },
+          "priority": {
+            "attempts": 78,
+            "successes": 39,
+            "timeouts": 0,
+            "verified_traces": 78,
+            "p50_ms": 5.4007175,
+            "p95_ms": 24.57801144999998,
+            "outcomes": {
+              "completed": 39,
+              "assignment_infeasible": 30,
+              "energy_reserve_stop": 1,
+              "task_reassignment_infeasible": 8
+            },
+            "diagnostics": {
+              "completed": 39,
+              "unreachable_matching": 15,
+              "energy_filtered_matching": 15,
+              "energy_reserve_stop": 1,
+              "transfer_energy": 7,
+              "transfer_blocked": 1
+            },
+            "credited_tasks": 274,
+            "total_tasks": 462,
+            "fault_injected": 47,
+            "full_after_fault": 38
+          },
+          "stop": {
+            "attempts": 78,
+            "successes": 1,
+            "timeouts": 0,
+            "verified_traces": 78,
+            "p50_ms": 3.5076834999999997,
+            "p95_ms": 12.403883799999996,
+            "outcomes": {
+              "fault_stop": 47,
+              "assignment_infeasible": 30,
+              "completed": 1
+            },
+            "diagnostics": {
+              "fault_stop": 47,
+              "unreachable_matching": 15,
+              "energy_filtered_matching": 15,
+              "completed": 1
+            },
+            "credited_tasks": 57,
+            "total_tasks": 462,
+            "fault_injected": 47,
+            "full_after_fault": 0
+          }
+        },
+        "paired": {
+          "cbs_minus_priority": {
+            "success_difference": {
+              "n": 78,
+              "mean": 0,
+              "ci95": [
+                0,
+                0
+              ]
+            },
+            "elapsed_ms_difference": {
+              "n": 78,
+              "mean": -1.84004891025641,
+              "ci95": [
+                -2.4287614631410253,
+                -1.279683217948718
+              ]
+            },
+            "both_successful": 39,
+            "cbs_only": 0,
+            "other_only": 0,
+            "credited_task_fraction_difference": {
+              "n": 78,
+              "mean": 0,
+              "ci95": [
+                0,
+                0
+              ]
+            },
+            "ticks_difference_both_completed": {
+              "n": 39,
+              "mean": 0,
+              "ci95": [
+                0,
+                0
+              ]
+            },
+            "energy_difference_both_completed": {
+              "n": 39,
+              "mean": -0.46153846153846156,
+              "ci95": [
+                -1.3846153846153846,
+                0
+              ]
+            }
+          },
+          "cbs_minus_stop": {
+            "success_difference": {
+              "n": 78,
+              "mean": 0.48717948717948717,
+              "ci95": [
+                0.3717948717948718,
+                0.5900641025641022
+              ]
+            },
+            "elapsed_ms_difference": {
+              "n": 78,
+              "mean": 4.596997717948718,
+              "ci95": [
+                0.9523511506410257,
+                10.675141446474358
+              ]
+            },
+            "both_successful": 1,
+            "cbs_only": 38,
+            "other_only": 0,
+            "credited_task_fraction_difference": {
+              "n": 78,
+              "mean": 0.45886752136752135,
+              "ci95": [
+                0.3696180555555556,
+                0.5572516025641024
+              ]
+            },
+            "ticks_difference_both_completed": {
+              "n": 1,
+              "mean": 0,
+              "ci95": [
+                0,
+                0
+              ]
+            },
+            "energy_difference_both_completed": {
+              "n": 1,
+              "mean": 0,
+              "ci95": [
+                0,
+                0
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "summary": {
+      "CBS-350-150": {
+        "attempts": 180,
+        "outcomes": {
+          "solved": 87,
+          "search_limit": 41,
+          "infeasible_within_horizon": 47,
+          "timeout": 5
+        },
+        "solved": 87,
+        "p50_ms": 17.3669775,
+        "p95_ms": 253.37022904999998
+      },
+      "CBS-350-600": {
+        "attempts": 180,
+        "outcomes": {
+          "solved": 90,
+          "search_limit": 15,
+          "infeasible_within_horizon": 47,
+          "timeout": 28
+        },
+        "solved": 90,
+        "p50_ms": 17.3276235,
+        "p95_ms": 350.7387599
+      },
+      "CBS-1000-150": {
+        "attempts": 180,
+        "outcomes": {
+          "solved": 87,
+          "search_limit": 45,
+          "infeasible_within_horizon": 47,
+          "timeout": 1
+        },
+        "solved": 87,
+        "p50_ms": 17.3958315,
+        "p95_ms": 254.4090488
+      },
+      "CBS-1000-600": {
+        "attempts": 180,
+        "outcomes": {
+          "solved": 95,
+          "search_limit": 32,
+          "infeasible_within_horizon": 47,
+          "timeout": 6
+        },
+        "solved": 95,
+        "p50_ms": 17.446309999999997,
+        "p95_ms": 968.5099500499999
+      },
+      "Priority-350": {
+        "attempts": 180,
+        "outcomes": {
+          "solved": 132,
+          "priority_failure": 48
+        },
+        "solved": 132,
+        "p50_ms": 7.905569,
+        "p95_ms": 50.900327949999955
+      },
+      "Priority-1000": {
+        "attempts": 180,
+        "outcomes": {
+          "solved": 132,
+          "priority_failure": 48
+        },
+        "solved": 132,
+        "p50_ms": 7.723796,
+        "p95_ms": 50.72883019999995
+      }
+    },
+    "effects": {
+      "CBS-350-600": {
+        "newly_solved": 3,
+        "lost_solved": 0,
+        "transitions": {
+          "solved -> solved": 87,
+          "search_limit -> search_limit": 15,
+          "infeasible_within_horizon -> infeasible_within_horizon": 47,
+          "search_limit -> timeout": 23,
+          "timeout -> timeout": 5,
+          "search_limit -> solved": 3
+        }
+      },
+      "CBS-1000-150": {
+        "newly_solved": 0,
+        "lost_solved": 0,
+        "transitions": {
+          "solved -> solved": 87,
+          "search_limit -> search_limit": 41,
+          "infeasible_within_horizon -> infeasible_within_horizon": 47,
+          "timeout -> search_limit": 4,
+          "timeout -> timeout": 1
+        }
+      },
+      "CBS-1000-600": {
+        "newly_solved": 8,
+        "lost_solved": 0,
+        "transitions": {
+          "solved -> solved": 87,
+          "search_limit -> search_limit": 32,
+          "infeasible_within_horizon -> infeasible_within_horizon": 47,
+          "search_limit -> solved": 6,
+          "timeout -> timeout": 3,
+          "search_limit -> timeout": 3,
+          "timeout -> solved": 2
+        }
+      }
+    },
+    "infeasibility_contradictions": []
+  },
+  "energy": {
+    "model": "assumed power and pose-derived distance; not measured electrical power",
+    "samples": 791,
+    "duration_s": 15.8,
+    "robots": [
+      {
+        "idle_j": 78.99999999999979,
+        "rolling_j": 158.43635675977626,
+        "turning_j": 0.00006269645703376048,
+        "total_j": 237.43641945623307
+      },
+      {
+        "idle_j": 78.99999999999979,
+        "rolling_j": 118.60523132136514,
+        "turning_j": 6.541296696256211,
+        "total_j": 204.14652801762114
+      }
+    ]
+  },
+  "faults": [
+    {
+      "fault": "motor",
+      "detection_s": 0.040780291000004354,
+      "stop_distance_m": 0.008236199448033332,
+      "recovered": true
+    },
+    {
+      "fault": "sensor",
+      "detection_s": 0.3039692090000017,
+      "stop_distance_m": 0.06083617664601793,
+      "recovered": true
+    },
+    {
+      "fault": "communication",
+      "detection_s": 0.3411312169999974,
+      "stop_distance_m": 0.0682365320435308,
+      "recovered": true
+    }
+  ],
+  "provenance": {
+    "audit": {
+      "run": 49167712930,
+      "commit": "a737307ff1305f712d87102fb5fcf160e7a99c34"
+    },
+    "scale": {
+      "run": 49167959275,
+      "commit": "d2b4703a67b572dc7f1293fda49649efec786445",
+      "artifact": 16698274800
+    },
+    "sensitivity": {
+      "run": 49168715181,
+      "commit": "0f972ac6f0a359c121804f7c1b76b7edceeb3e60",
+      "artifact": 16698897153
+    },
+    "energy": {
+      "run": 49172729934,
+      "commit": "b83ec892150137e29f79eb72eb6fe53a42bf8e82",
+      "artifact": 16700049929
+    },
+    "faults": {
+      "run": 49178501498,
+      "commit": "49ddc0bd709bc6414f95d89a5e2be29338169882",
+      "artifact": 16702943533
+    },
+    "web": {
+      "run": 49179174399,
+      "commit": "ecf91331eacb4dfe66d6bde462f0e483d86a758b"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+# Fault-tolerant coordination of autonomous warehouse mobile robots
+
+**Swarm Resilience Lab V2 — simulation-based undergraduate engineering project**
+
+## Abstract
+
+This work evaluates bounded conflict-based search (CBS) and fixed-priority space-time planning for multi-robot missions, with explicit fault recovery and resource constraints. A Python research core, ROS 2 Jazzy interface, Gazebo Harmonic virtual warehouse and offline browser implementation are connected through reproducible experiments. The research contribution is the integrated comparison and failure diagnosis, not invention of CBS or hardware validation. In the frozen 180-case fixed-goal benchmark, CBS solved 87 cases and fixed priority solved 132 under specified limits. CBS reduced arrival cost by 2.75 steps on their 87 jointly solved cases. Mission completion was similar, while recovery outperformed stopping all robots. Virtual robot experiments independently tested sampled clearance, sensor/odometry consistency, energy accounting and three simulated fault types.
+
+## 1. Problem and research questions
+
+Warehouse robots share space, have finite energy and can become unavailable. A stopped robot occupies space and its task may need reassignment. RQ1: How do the two planners trade off coverage, cost and runtime under equal wall deadlines? RQ2: Does a recovery policy preserve mission completion under matched faults? RQ3: Can the discrete design be exercised through real ROS transport and a physics simulation without claiming physical calibration?
+
+## 2. Related work and terminology
+
+CBS searches a conflict tree at the high level and constrained single-agent paths below it [1]. Silver's decoupled cooperative planning searches space-time [2]; our baseline is a fixed order, not its more advanced hierarchical/windowed variants. Stern et al. distinguish conflict types, stay-at-target behavior, and objective functions [3]. We forbid vertex and swapping conflicts, use four-neighbor moves and waits, and retain goal occupancy. Their benchmark sources motivate our separately bounded external subset [4]. Gazebo Harmonic provides differential-drive and sensor mechanisms used for the virtual platform [5,6]. Full texts were not available for every paper; the source ledger explicitly records inspected sections and abstracts.
+
+## 3. System architecture and methods
+
+```mermaid
+flowchart TD
+  A[Scenario / task allocation] --> B[Space-time A* / CBS / priority]
+  B --> C[Discrete mission and independent verifier]
+  C --> D[ROS 2 scenario, result, Path and Trigger]
+  D --> E[Gazebo integration test and pose feedback]
+  E --> F[LiDAR, odometry, TF, joint telemetry]
+  F --> G[Energy estimator and fault interlock]
+  C --> H[JSON evidence and benchmark statistics]
+  I[Browser editor] --> J[Web Worker planner]
+  J --> H
+```
+
+The ROS coordinator publishes discrete mission paths; the Gazebo movement test separately executes a fixed-goal CBS plan via velocity commands and observes simulator poses. The browser implements the discrete model, not the physics engine. These are verified interfaces and test pipelines, not a single real-time physically calibrated digital twin.
+
+Define a grid graph G=(V,E), state (v,t), Manhattan heuristic h=|x-xg|+|y-yg|, and f=g+h. A vertex conflict is simultaneous occupancy; a swap exchanges two positions in one tick. CBS branches on one constraint per conflicting agent. Sum of costs is Σ(|path_i|-1); makespan is max(|path_i|-1). Fixed priority plans sequentially with space-time reservations and can fail even when a solution exists. Both planners have finite search horizons; CBS additionally has a node cap.
+
+Allocation minimizes summed graph distances using exact bitmask matching with energy lower bounds. After a stop, surviving agents replan with the stopped cell blocked; failed-task transfer is sequential, treating other robots as static obstacles. Original energy is abstract (move 10, wait 1, reserve 10). Stage 6 separately models joules: E_move=5 W×4 s+40 J/m×1 m=60 J; E_charge=min(capacity-E,20 W×Δt); capacity 1200 J and reserve 120 J. The telemetry estimate is E=5Δt+40Δdistance+4|Δyaw|. Coefficients are assumptions, not measured power.
+
+Gazebo uses two differential-drive robots (wheel radius 0.08 m, track 0.34 m), 1 ms physics steps, and a conservative 0.25 m envelope. Nominal wheel kinematics: v=r(ωR+ωL)/2; angular velocity=r(ωR−ωL)/track. The controller uses pose feedback with bounded proportional heading/distance control. LiDAR has 361 rays, ±π, 10 Hz and 0.01 m assumed Gaussian noise. Wheel odometry and TF are compared to independently published model pose. The fault supervisor inhibits velocity on reported motor failure, missing scan delivery or missing heartbeat; fresh inputs and explicit reset are required.
+
+## 4. Experimental protocol and results
+
+The original frozen protocol and raw result links remain separate from resource sensitivity and external evaluation. All attempts, including timeouts, count in denominators. Paired differences use 1,000 deterministic bootstrap resamples; intervals are descriptive for these artificial cases, not population guarantees.
+
+- V1: 24 seeded maps, both recovery policies 64/84 tasks; audit showed five unreachable matchings and three blocked transfers per policy. On 144 small bounded problems CBS matched the independent optimum; priority was valid but 12 cases had higher cost.
+- Frozen V2: 180 fixed-goal cases, 240 mission cases, 1,080 total policy attempts. CBS 87/180 versus priority 132/180. Difference −25 percentage points (paired 95% interval −31.11 to −18.33 pp). p50/p95 wall time: CBS 20.75/304.14 ms, priority 9.05/60.55 ms. For the 87 shared solved cases the cost difference was −2.75 (interval −4.40 to −1.46); makespan difference 0.011 (−0.080 to 0.126). This does not imply CBS is inferior without the tested resource limits.
+- Mission: CBS 138/240, priority 139/240, stop-all 1/240. Credited tasks 927/1434, 934/1434, 201/1434. CBS minus priority full-mission difference −0.42 pp (−1.25 to 0 pp); CBS minus stop-all +57.08 pp (50.0 to 63.33 pp). After actual fault injection CBS completed 137/159, priority 138/160, stop-all 0/159. Fault denominators vary with early termination.
+- Held-out seed 2028: CBS 17/36 versus priority 27/36 fixed-goal cases; both completed 39/78 missions. Held-out results were not used to select parameters.
+- Sensitivity rerun: 87, 90, 87, 95 CBS solutions at (350 ms/150), (350/600), (1000/150), (1000/600), respectively. Priority 132 at each deadline. Larger budgets recovered eight solutions but did not close the gap.
+- Gazebo stage 4: 790 samples, final errors 0.040 and 0.039 m, minimum sampled inter-robot clearance 0.194 m. Stage 5 corrected the wheel contact approximation after a failed odometry test without relaxing tolerances; 1,772 synchronized samples passed with maximum position error 0.058 m.
+- Stage 6: seven charging scenarios plus boundary/tamper tests; 791 Gazebo pose samples produced estimated consumption 237.44 J and 204.15 J. No physical charging or electrical measurement claim.
+- Stage 7: three simulated faults detected in 0.041, 0.304, 0.341 s; stopping distances 0.0082, 0.0608, 0.0682 m, respectively. All required explicit reset and movement recovery. Local command transport remained available.
+
+![Comparison of recorded fixed-goal and mission completion counts](evidence/results.svg)
+
+External benchmark subset: protocol is fixed in external_benchmark.py, independent of the frozen study; its result and archive hashes must be appended from the successful run before this report is accepted. It uses four-neighbor motion and does not compare published octile distances to unit-cost routes.
+
+## 5. Interpretation and limitations
+
+The fixed-goal study exposes a coverage/cost tradeoff; the mission study's matching and transfer stages dominate many outcomes. The independent audit found no evidence that the original equal completion rates were fabricated or due to a CBS error. The evidence supports a bounded, simulation-only prototype. It does not demonstrate state-of-the-art MAPF performance, continuous collision guarantees, hardware reliability, measured electrical energy, calibrated battery chemistry or a physical digital twin. Ground-truth feedback and synchronized simulated observations are deliberate simplifications. Charging is simulated in the separate sequential scheduler. The injected motor fault is a health indication, not mechanical breakage. Browser and Python parity is tested on the 12 original controlled reports, not all possible inputs.
+
+## 6. Reproduction and interview walkthrough
+
+Run python -m unittest discover -s tests -v, python experiments.py, python scale_v2.py, python sensitivity_v2.py, and python energy_experiments.py on a supported Linux system. Run the ROS/Gazebo workflows for actual simulation evidence. Open the browser viewer using python -m http.server 8000; edit a scenario, run three policies, seek to the fault, inspect task/energy outcomes, export and reimport. Discuss the lower bounded CBS coverage, lower paired cost, and the negative results before showing fault recovery.
+
+The evidence ledger [verified-summary.json](evidence/verified-summary.json) stores exact CI-log summaries and commit/run provenance. Raw archives are linked through those run IDs and may expire according to GitHub retention; scripts reproduce the protocol, but wall deadlines can change outcomes across runners. [Stage 8 actual interface capture and test artifact](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/runs/49179174399) shows the implemented UI. See the [source ledger](source-ledger.md) for references [1]–[6] and inspection scope. No external map or third-party asset is relicensed as project MIT content.

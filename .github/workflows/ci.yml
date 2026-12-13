@@ -20,6 +20,8 @@ jobs:
       - run: python benchmark.py --seed 2026 --cases 24 --output benchmark-results.json
       - run: python scale_v2.py --output scale-v2-results.json
       - run: python energy_experiments.py
+      - run: python research_figures.py
+      - run: git diff --exit-code -- docs/evidence/results.svg
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
