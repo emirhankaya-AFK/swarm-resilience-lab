@@ -14,13 +14,14 @@ python experiments.py
 python -m http.server 8000
 ```
 
-Open http://localhost:8000. The web viewer replays computed JSON experiment traces rather than executing a planner in the browser. Play, seek, switch scenarios/policies, import full experiment JSON and export the selected report.
+Open http://localhost:8000. The repository includes the generated four-scenario replay, so the static viewer can also be hosted directly. The web viewer replays computed JSON experiment traces rather than executing a planner in the browser. Play, seek, switch scenarios/policies, import full experiment JSON and export the selected report.
 
 ## Architecture
 
 - planner.py: space-time A*, bounded CBS, priority planning, vertex and edge-swap conflict checks.
 - simulation.py: exact bitmask task allocation, abstract energy reserve, synchronous execution, fault recovery, failed-task reassignment and independent trace invariants.
-- experiments.py: four deterministic scenarios under three policies.
+- experiments.py: four deterministic scenarios under three policies, with a committed, reproducible replay.
+- benchmark.py: seeded paired trials across 2–5 robots, three obstacle densities, and varying energy budgets.
 - index.html, app.js, style.css: interactive, mobile-capable experiment replay.
 - tests/: regression tests, independent exhaustive small-path oracle and permutation reference.
 - browser_test.py: Chromium tests, including imports, exports, playback and responsive layouts.
@@ -33,9 +34,30 @@ The paired comparison uses identical maps, tasks, initial energy and fault event
 
 Four designed maps: aisle crossing, shelves, congestion and low energy. Report completion, ticks, energy and outcome. Planner expansion counts have different meanings across policies. Experiments are deterministic and each generated trace is checked for unique occupancy, edge swaps, legal motion, energy accounting, reserve, stationary failed robots and completion. Imported browser data receives bounded structural validation; it is not independently certified by the viewer.
 
+## Controlled experiment evidence
+
+The first GitHub Actions run ([49166065496](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/runs/49166065496), commit `eeea78441d4eebe98f6e8853513f2f4fd2fca432`) passed 22 Python tests, eight Chromium tests and all 12 trace checks.
+
+| Scenario | CBS completed | Priority completed | Stop-all completed |
+| --- | ---: | ---: | ---: |
+| Aisle crossing | 2/2 | 2/2 | 0/2 |
+| Warehouse shelves | 3/3 | 3/3 | 2/3 |
+| Congested aisles | 3/3 | 3/3 | 0/3 |
+| Low energy | 1/2 | 1/2 | 0/2 |
+
+Both recovery policies completed 9/10 tasks across these designed cases, compared with 2/10 for stop-all. In this particular suite CBS did not outperform priority. The low-energy result illustrates that the reserve constraint can prevent a recovered mission from completing; neither policy silently violates the reserve.
+
+## Seeded experiment protocol
+
+```sh
+python benchmark.py --seed 2026 --cases 24 --output benchmark-results.json
+```
+
+The default sweep covers 72 policy runs on 7×7 grids, using 2–5 robots, three obstacle densities, discrete energy budgets and one scheduled stopped-robot fault per case. Each policy receives the same initial conditions per case. Outcomes that hit a search bound or fail assignment remain in the denominator. A fault scheduled after mission termination is not counted as injected. Completion after a fault is reported with its own denominator; different policies may actually inject different numbers of faults. Mean ticks and energy include incomplete missions, and should not be interpreted as unconditional efficiency rankings. Import the generated benchmark JSON into the viewer to inspect individual traces. The results describe this artificial sample only, not statistical or physical safety guarantees.
+
 ## Verification
 
-Run the unit tests and regenerate the replay. CI runs the same steps plus Chromium smoke tests. For local browser tests:
+Run the unit tests and regenerate the replay. CI verifies that the committed replay is reproducible, executes the seeded sweep, and runs Chromium smoke tests. The workflow artifact contains both replay files. For local browser tests:
 
 ```sh
 python -m pip install playwright==1.57.0
