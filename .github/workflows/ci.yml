@@ -18,6 +18,7 @@ jobs:
       - run: git diff --exit-code -- demo.json
       - run: python audit_v2.py
       - run: python benchmark.py --seed 2026 --cases 24 --output benchmark-results.json
+      - run: python scale_v2.py --output scale-v2-results.json
       - run: python -m pip install playwright==1.57.0
       - run: python -m playwright install --with-deps chromium
       - run: python browser_test.py
@@ -28,4 +29,5 @@ jobs:
             demo.json
             benchmark-results.json
             audit-results.json
+            scale-v2-results.json
           retention-days: 7
