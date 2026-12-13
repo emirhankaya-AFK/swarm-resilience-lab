@@ -1,0 +1,102 @@
+name: Gazebo stage 7 fault recovery
+on:
+  push:
+    branches: [v2-stage-7-faults]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ROS_DOMAIN_ID: '71'
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      GZ_PARTITION: swarm-warehouse-sensors
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      LANG: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install official ROS 2 Jazzy and Gazebo Harmonic packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y curl software-properties-common
+          sudo add-apt-repository -y universe
+          # Pin the apt-source release verified by environment probe 49168226694.
+          version=1.3.0
+          curl --fail --location --retry 3 -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${version}/ros2-apt-source_${version}.noble_all.deb"
+          sudo dpkg -i /tmp/ros2-apt-source.deb
+          sudo apt-get update
+          sudo apt-get install -y ros-jazzy-ros-base ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge libgl1-mesa-dri libegl-mesa0
+          dpkg-query -W ros-jazzy-ros-base ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge ros2-apt-source
+      - name: Verify stage-4 motion unchanged and stage-5 sensor telemetry
+        shell: bash
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          test "$ROS_DISTRO" = jazzy
+          gz sim --versions | tee /tmp/swarm-gz-version.log
+          grep -Eq '(^|[^0-9])8\.[0-9]+' /tmp/swarm-gz-version.log
+          /usr/bin/python3 -m gazebo_sim.world --sensors --output warehouse.sdf
+          rm -f /tmp/swarm-sensors-ready /tmp/swarm-sensors-done
+          gz sim -s -r -v 3 --headless-rendering warehouse.sdf > /tmp/swarm-warehouse.log 2>&1 &
+          gz_pid=$!
+          bridge_pid=''
+          sensor_pid=''
+          cleanup() {
+            if [ -n "$sensor_pid" ]; then kill "$sensor_pid" 2>/dev/null || true; fi
+            if [ -n "$bridge_pid" ]; then kill "$bridge_pid" 2>/dev/null || true; fi
+            kill "$gz_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          sleep 3
+          kill -0 "$gz_pid"
+          ros2 run ros_gz_bridge parameter_bridge \
+            '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock' \
+            '/model/robot_0/pose@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V' \
+            '/model/robot_1/pose@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V' \
+            '/model/robot_0/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist' \
+            '/model/robot_1/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist' \
+            '/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V' \
+            '/model/robot_0/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry' \
+            '/model/robot_1/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry' \
+            '/model/robot_0/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan' \
+            '/model/robot_1/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan' \
+            '/model/robot_0/joint_state@sensor_msgs/msg/JointState[gz.msgs.Model' \
+            '/model/robot_1/joint_state@sensor_msgs/msg/JointState[gz.msgs.Model' \
+            > /tmp/swarm-warehouse-bridge.log 2>&1 &
+          bridge_pid=$!
+          timeout 310 /usr/bin/python3 -m gazebo_sim.test_sensors > /tmp/swarm-warehouse-sensors.log 2>&1 &
+          sensor_pid=$!
+          for i in $(seq 1 60); do
+            if [ -f /tmp/swarm-sensors-ready ]; then break; fi
+            if ! kill -0 "$sensor_pid" 2>/dev/null; then cat /tmp/swarm-warehouse-sensors.log; exit 1; fi
+            sleep 1
+          done
+          test -f /tmp/swarm-sensors-ready || { cat /tmp/swarm-warehouse-sensors.log; exit 1; }
+          timeout 210 /usr/bin/python3 -m gazebo_sim.test_physics
+          touch /tmp/swarm-sensors-done
+          if ! wait "$sensor_pid"; then cat /tmp/swarm-warehouse-sensors.log; exit 1; fi
+          cat /tmp/swarm-warehouse-sensors.log
+          /usr/bin/python3 -m gazebo_sim.energy_trace
+          timeout 120 /usr/bin/python3 -m gazebo_sim.test_faults
+          kill -0 "$gz_pid"
+          kill -0 "$bridge_pid"
+      - name: Preserve environment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: warehouse-stage7-evidence
+          path: |
+            /tmp/swarm-warehouse*.log
+            warehouse.sdf
+            warehouse-stage4-evidence.json
+            warehouse-stage5-evidence.json
+            warehouse-energy-evidence.json
+            warehouse-fault-evidence.json
+          if-no-files-found: ignore
+          retention-days: 7

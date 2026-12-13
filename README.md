@@ -65,6 +65,8 @@ See [instrumented robot and sensor verification](docs/gazebo-stage5.md).
 
 See [energy accounting and exclusive charging](docs/energy-stage6.md).
 
+See [simulation fault injection and recovery interlock](docs/fault-stage7.md).
+
 ## Verification
 
 Run the unit tests and regenerate the replay. CI verifies that the committed replay is reproducible, executes the seeded sweep, and runs Chromium smoke tests. The workflow artifact contains both replay files. For local browser tests:
