@@ -1,7 +1,7 @@
 name: External Moving AI benchmark
 on:
   push:
-    branches: [v2-stage-9-research]
+    branches: [v2-stage-9-research, v2-final-evidence]
     paths: [external_benchmark.py, planner.py, audit_v2.py, scale_v2.py, .github/workflows/external-benchmark.yml]
   workflow_dispatch:
 permissions:

@@ -1,0 +1,91 @@
+{
+  "contract_blob_sha": "04aaf87c113965704ba7e73dd1a92af9e8781bf8",
+  "gate18": {
+    "awarded": false,
+    "original_run": 49167959275,
+    "original_artifact": 16698274800,
+    "repeat_run": 49287029121,
+    "repeat_artifact": 16749694602,
+    "comparison": "Recursive equality ignoring only elapsed_ms,p50_ms,p95_ms,elapsed_ms_difference; timeout outcomes, case inputs and paths remain included.",
+    "equal_files": [
+      "demo.json",
+      "benchmark-results.json",
+      "audit-results.json"
+    ],
+    "different_file": "scale-v2-results.json",
+    "differing_fields": 80,
+    "changed_outcomes": [
+      {
+        "id": "planner-035",
+        "policy": "cbs",
+        "original": "search_limit",
+        "repeat": "timeout"
+      },
+      {
+        "id": "planner-036",
+        "policy": "cbs",
+        "original": "search_limit",
+        "repeat": "timeout"
+      },
+      {
+        "id": "planner-103",
+        "policy": "cbs",
+        "original": "search_limit",
+        "repeat": "timeout"
+      },
+      {
+        "id": "planner-106",
+        "policy": "cbs",
+        "original": "search_limit",
+        "repeat": "timeout"
+      },
+      {
+        "id": "planner-130",
+        "policy": "cbs",
+        "original": "search_limit",
+        "repeat": "timeout"
+      }
+    ],
+    "original_cbs_timeouts": 8,
+    "repeat_cbs_timeouts": 13,
+    "original_sha256": "70ae276b3b070f9fcc35ca97651de02c59dd1aab47cf23de3f0fa62494d5e2ba",
+    "repeat_sha256": "7ca6a5050189040b13153a41b278c8802550a5b1ec5f3caf3465703622bc6c4b",
+    "same_runner_reproduction_passes": [
+      49287029121,
+      49287581743
+    ],
+    "same_runner_reproduction_failure": 49286775173
+  },
+  "gate49": {
+    "run": 49287581743,
+    "attempts": 1080,
+    "failures": 583,
+    "failure_stages": {
+      "fixed_goal_planning": 141,
+      "transfer_planning": 41,
+      "fault_response": 159,
+      "assignment": 237,
+      "initial_planning": 2,
+      "recovery_execution": 3
+    }
+  },
+  "gate62": {
+    "local_run": 49287581743,
+    "test": "test_full_json_roundtrip",
+    "live": "pending accepted main"
+  },
+  "gate71": {
+    "preregistered_commit": "ee9f733e815c3be0f249af3f891f0955f14aa608",
+    "first_run": 49286577503,
+    "supported": false
+  },
+  "gate84": {
+    "ros_run": 49287581567,
+    "gazebo_run": 49287581662,
+    "regression_run": 49287581743,
+    "ros_native_packages": 847,
+    "browser_native_packages": 42,
+    "browser_python_packages": 4,
+    "live": "pending accepted main"
+  }
+}

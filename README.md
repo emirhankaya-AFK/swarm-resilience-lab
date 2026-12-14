@@ -79,6 +79,12 @@ See [academic technical report](docs/academic-report.md) and [source ledger](doc
 
 A new hypothesis was [preregistered on main](docs/preregistered-energy-hypothesis.json) before execution. In 120 matched pairs, CBS full mission completion increased from 101/120 to 114/120 (+10.83 pp; paired 95% interval +5.83 to +16.67 pp). The predicted minimum +20 pp was **not supported**. [First experiment](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/runs/49286577503) and [recorded summary](docs/evidence/prospective-summary.json). The frozen original results remain unchanged.
 
+## Final evidence review
+
+[Failure-stage audit](docs/evidence/final-evidence-review.json): 1,080 supplementary attempts, 583 failures explicitly localized to their stage. Full JSON round-trip preserves all scenarios, policies, supported fields and selected scenario. The original frozen archive is not replaced: its 12 controlled traces, 72 seeded runs and audit records match the new run exactly, while five of the original 1,080 planner/mission outcomes changed from CBS search-limit to wall timeout. Strict original-archive reproducibility (gate 18) remains unproven despite two same-environment repeated-run comparisons passing. No timeout or result is discarded.
+
+The locked dependencies passed [regression and local browser checks](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/runs/49287581743), [ROS transport](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/runs/49287581567) and [Gazebo sensor, energy and fault tests](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/runs/49287581662). Public re-verification is required on the accepted main revision.
+
 ## Verification
 
 Run the unit tests and regenerate the replay. CI verifies that the committed replay is reproducible, executes the seeded sweep, and runs Chromium smoke tests. The workflow artifact contains both replay files. See the [dependency lock](docs/dependency-lock.md). For locked browser tests on Ubuntu 24.04 amd64:
