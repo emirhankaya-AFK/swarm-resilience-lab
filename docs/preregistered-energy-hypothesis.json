@@ -1,0 +1,44 @@
+{
+  "study_id": "v2-prospective-fault-energy-2026-12-14",
+  "design": "New synthetic matched pairs; never reuse original 2026/2027/2028 seeds or tune after observing outcomes.",
+  "hypothesis": "Increasing initial energy from 120 to 240 abstract units increases the fraction of fully completed CBS recovery missions by at least 0.20 (absolute paired difference).",
+  "mechanism": "More available energy can permit recovery and transfer while maintaining reserve; matching and congestion can counteract the effect.",
+  "seeds": [
+    94101,
+    94102,
+    94103,
+    94104,
+    94105,
+    94106,
+    94107,
+    94108,
+    94109,
+    94110
+  ],
+  "cases_per_seed": 12,
+  "grid": [
+    8,
+    8
+  ],
+  "robots": 3,
+  "walls": 10,
+  "energy_low": 120,
+  "energy_high": 240,
+  "fault_ticks": [
+    1,
+    3,
+    5
+  ],
+  "horizon": 50,
+  "node_limit": 300,
+  "deadline_seconds": 0.35,
+  "policy": "cbs",
+  "success": "completed == total after independent trace verification; timeout counts as failure",
+  "primary": "mean(high_success - low_success) across all 120 pairs",
+  "threshold": 0.2,
+  "uncertainty": "paired percentile bootstrap, 1000 resamples, seed 73191; descriptive only",
+  "decision": "Support iff observed paired difference >= 0.20 AND bootstrap lower bound > 0; otherwise not supported. No exclusions or repeat-until-pass.",
+  "secondary": "Counts of successes, timeouts, assignment/transfer categories and credited completed tasks by arm; all pairs retained.",
+  "generation": "For each seed use random.Random(seed); for each case sample ten walls from row-major cells, then six distinct free endpoints, first three starts, last three tasks; fault robot rng.randrange(3), tick [1,3,5][case_index%3]. Alternate execution order by global pair index.",
+  "no_prior_execution": true
+}
