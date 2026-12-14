@@ -64,6 +64,33 @@ class BrowserTests(unittest.TestCase):
         expect(self.page.locator('#status')).to_contain_text('Loaded 1 scenario')
         expect(self.page.locator('#completed')).to_have_text('0 / 2')
         self.assertEqual(json.loads(payload)['scenarios'][0]['reports'][2]['completed'],0)
+    def test_full_json_roundtrip(self):
+        def export():
+            with self.page.expect_download() as d:self.page.locator('#export').click()
+            return json.loads(d.value.path().read_text())
+        def load(payload):
+            self.page.locator('#upload').set_input_files({'name':'complete.json','mimeType':'application/json','buffer':json.dumps(payload).encode()})
+        original=json.loads((ROOT/'demo.json').read_text())
+        original['metadata']={'seed':2026,'notes':['preserve',{'extra':True}]}
+        load(original)
+        expect(self.page.locator('#scenario option')).to_have_count(4)
+        self.page.locator('#scenario').select_option('3')
+        self.page.locator('#policy').select_option('1')
+        first=export()
+        for k,v in original.items():self.assertEqual(first[k],v)
+        self.assertEqual(first['selected_scenario'],3)
+        self.assertEqual(first['selected_policy'],'priority')
+        self.page.locator('#scenario').select_option('0')
+        load(first)
+        expect(self.page.locator('#scenario')).to_have_value('3')
+        expect(self.page.locator('#policy')).to_have_value('1')
+        self.assertEqual(export(),first)
+        self.page.locator('#calculate').click()
+        expect(self.page.locator('#editor-status')).to_have_text('Computed locally: all three policies.',timeout=12000)
+        custom=export()
+        load(custom)
+        expect(self.page.locator('#status')).to_contain_text('Loaded 1 scenario')
+        self.assertEqual(export(),custom)
     def test_custom_invalid(self):
         self.page.locator('#custom-walls').fill('[[0,0]]')
         self.page.locator('#calculate').click()

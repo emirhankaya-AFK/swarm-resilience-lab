@@ -34,14 +34,19 @@ def assign(grid,starts,tasks,energy):
     r=solve(0,0)
     return None if r is None else r[1]
 
-def simulate(grid,starts,tasks,energy,*,policy="cbs",fault=None,horizon=50,node_limit=2000):
+def simulate(grid,starts,tasks,energy,*,policy="cbs",fault=None,horizon=50,node_limit=2000,diagnostic_sink=None):
     if policy not in ("cbs","priority","stop"):raise ValueError("Unknown policy")
     if not 0<=horizon<=500:raise ValueError("Invalid horizon")
     if fault is not None and (len(fault)!=2 or not 0<=fault[0]<len(starts) or not 0<=fault[1]<=horizon):raise ValueError("Invalid fault")
+    def note(stage,**details):
+        if diagnostic_sink is not None:diagnostic_sink.append({"stage":stage,**details})
+    note("assignment",initial_energy=list(energy),starts=list(starts),tasks=list(tasks))
     assigned=assign(grid,starts,tasks,energy)
     pos=list(starts);charge=list(energy);alive=list(range(len(starts)));done=set();trace=[];events=[];expanded=0;failed=None
     def snapshot():trace.append({"positions":list(pos),"energy":list(charge),"failed":failed,"completed":sorted(done)})
     def finish(status):
+        if diagnostic_sink is not None:
+            note(diagnostic_sink[-1]["stage"],status=status,tick=len(trace)-1,positions=list(pos),energy=list(charge),failed=failed,expanded=expanded)
         return {"policy":policy,"status":status,"assignment":assigned,"completed":len(done),"total":len(tasks),"ticks":len(trace)-1,"energy_used":sum(energy)-sum(charge),"expanded":expanded,"events":events,"trace":trace}
     def mark():
         if assigned is not None:
@@ -49,7 +54,9 @@ def simulate(grid,starts,tasks,energy,*,policy="cbs",fault=None,horizon=50,node_
                 if pos[i]==tasks[assigned[i]]:done.add(assigned[i])
     def step(next_pos):
         costs=[(MOVE if next_pos[i]!=pos[i] else WAIT) if i in alive else 0 for i in range(len(pos))]
-        if any(charge[i]-costs[i]<RESERVE for i in alive):return False
+        if any(charge[i]-costs[i]<RESERVE for i in alive):
+            if diagnostic_sink is not None:note(diagnostic_sink[-1]['stage'],required_costs=costs,reserve=RESERVE,available=list(charge))
+            return False
         for i in range(len(pos)):charge[i]-=costs[i]
         pos[:]=next_pos;mark();snapshot();return True
     def plan(g,ids):
@@ -59,20 +66,25 @@ def simulate(grid,starts,tasks,energy,*,policy="cbs",fault=None,horizon=50,node_
         expanded+=p.expanded;return p
     mark();snapshot()
     if assigned is None:return finish("assignment_infeasible")
+    note('initial_planning',assignment=assigned,horizon=horizon,node_limit=node_limit)
     initial=plan(grid,alive)
     if initial.status!="solved":return finish(initial.status)
+    note('initial_execution',planned_ticks=initial.makespan,expanded=initial.expanded)
     for t in range(initial.makespan+1):
         if t and not step([at(p,t) for p in initial.paths]):return finish("energy_reserve_stop")
         if fault is not None and t==fault[1]:
             failed=fault[0];alive.remove(failed);events.append({"tick":t,"type":"robot_stop","robot":failed});trace[-1]["failed"]=failed;break
     if failed is None:return finish("completed")
+    note("fault_response",failed=failed,tick=len(trace)-1,stopped_cell=pos[failed])
     if policy=="stop":return finish("fault_stop")
     if not alive:return finish("no_survivors")
     blocked=pos[failed];recovery_grid=Grid(grid.width,grid.height,grid.walls|{blocked})
     if any(tasks[assigned[i]]==blocked for i in alive):return finish("blocked_goal")
+    note('recovery_planning',survivors=list(alive),blocked=blocked,horizon=horizon,node_limit=node_limit)
     recovery=plan(recovery_grid,alive)
     if recovery.status!="solved":return finish(recovery.status)
     events.append({"tick":len(trace)-1,"type":"replanned","robot":failed})
+    note('recovery_execution',planned_ticks=recovery.makespan,expanded=recovery.expanded)
     for t in range(1,recovery.makespan+1):
         nxt=list(pos)
         for j,i in enumerate(alive):nxt[i]=at(recovery.paths[j],t)
@@ -80,6 +92,7 @@ def simulate(grid,starts,tasks,energy,*,policy="cbs",fault=None,horizon=50,node_
     lost=assigned[failed]
     if lost in done:return finish("completed")
     target=tasks[lost];choices=[]
+    note('transfer_planning',lost_task=lost,target=target,survivors=list(alive),horizon=horizon)
     for i in alive:
         obstacles=grid.walls|set(pos[j] for j in range(len(pos)) if j!=i)
         g=Grid(grid.width,grid.height,frozenset(obstacles))
@@ -91,6 +104,7 @@ def simulate(grid,starts,tasks,energy,*,policy="cbs",fault=None,horizon=50,node_
         choices.append((steps,i,p))
     if not choices:return finish("task_reassignment_infeasible")
     _,i,p=min(choices);events.append({"tick":len(trace)-1,"type":"task_reassigned","robot":i,"task":lost})
+    note('transfer_execution',robot=i,steps=len(p)-1)
     for q in p[1:]:
         nxt=list(pos);nxt[i]=q
         if not step(nxt):return finish("energy_reserve_stop")
