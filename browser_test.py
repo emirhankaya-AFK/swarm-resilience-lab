@@ -20,7 +20,8 @@ class BrowserTests(unittest.TestCase):
         self.page.on('pageerror',lambda e:self.errors.append(str(e)))
         url=os.environ.get('SWARM_TEST_URL') or f'http://127.0.0.1:{self.server.server_port}/'
         if os.environ.get('SWARM_TEST_URL') and url!='https://emirhankaya-afk.github.io/swarm-resilience-lab/':raise ValueError('Unexpected live test URL')
-        self.page.goto(url)
+        response=self.page.goto(url)
+        self.assertEqual(response.status,200)
         expect(self.page.locator('#completed')).to_have_text('2 / 2')
     def tearDown(self):self.assertEqual(self.errors,[])
     def test_policy(self):
@@ -88,6 +89,15 @@ class BrowserTests(unittest.TestCase):
         self.page.locator('#upload').set_input_files({'name':'oversized.json','mimeType':'application/json','buffer':b' '*5000001})
         expect(self.page.locator('#status')).to_contain_text('Maximum file size')
         expect(self.page.locator('#completed')).to_have_text('2 / 2')
+    def test_mobile_interactive(self):
+        self.page.set_viewport_size({'width':375,'height':812})
+        self.page.locator('#calculate').click()
+        expect(self.page.locator('#editor-status')).to_have_text('Computed locally: all three policies.',timeout=12000)
+        self.page.locator('#time').focus();self.page.keyboard.press('End')
+        expect(self.page.locator('#robots')).to_contain_text('STOPPED')
+        self.page.locator('#reset').click()
+        expect(self.page.locator('#tick')).to_have_text('0 / 6')
+        self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'),375)
     def test_custom_endpoints(self):
         self.page.locator('#custom-width').fill('4')
         self.page.locator('#custom-height').fill('4')

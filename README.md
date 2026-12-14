@@ -73,7 +73,7 @@ See [interactive browser planner and acceptance tests](docs/web-stage8.md).
 
 See [academic technical report](docs/academic-report.md) and [source ledger](docs/source-ledger.md).
 
-See [release acceptance and Pages setup](docs/release-stage10.md). Public deployment is not yet verified.
+**[Live interactive demo](https://emirhankaya-afk.github.io/swarm-resilience-lab/)** — [verified public browser and file-hash evidence](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/runs/49282926573). The first published main revision passed 17 browser checks; the release workflow rechecks the accepted revision. See [release acceptance](docs/release-stage10.md) and [current public verification runs](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/workflows/live-verification.yml).
 
 ## Verification
 

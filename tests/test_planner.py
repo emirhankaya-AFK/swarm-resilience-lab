@@ -52,3 +52,8 @@ class PlannerTests(unittest.TestCase):
                 expected=oracle(grid,starts,goals,h);r=cbs(grid,starts,goals,horizon=h)
                 if expected is None:self.assertEqual(r.status,"infeasible_within_horizon")
                 else:self.assertEqual((r.status,r.cost),("solved",expected))
+    def test_replan_blocked_goal(self):
+        g=Grid(3,2);starts=[(0,0),(2,0)];goals=[(2,0),(0,0)]
+        p=cbs(g,starts,goals,horizon=12)
+        self.assertEqual(p.status,"solved")
+        self.assertEqual(replan_after_stop(g,p.paths,goals,0,0).status,"blocked_goal")
