@@ -1,7 +1,7 @@
 name: Release preflight
 on:
   push:
-    branches: [v2-stage-10-release]
+    branches: [v2-stage-10-release, v2-final-evidence]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,12 +10,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
       - name: Verify exact static files served locally
         run: |
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/swarm-preflight.log 2>&1 &
@@ -26,10 +26,9 @@ jobs:
             sleep 1
           done
           python verify_static.py --url http://127.0.0.1:8765/
-      - run: python -m pip install playwright==1.57.0
-      - run: python -m playwright install --with-deps chromium
+      - run: bash dependencies/install-browser.sh
       - run: python browser_test.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: local-release-preflight
           path: |
