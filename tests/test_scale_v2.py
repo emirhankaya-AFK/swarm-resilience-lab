@@ -1,6 +1,8 @@
 import time
 import unittest
-from scale_v2 import generate,attempt,deadline_call,paired_difference,summarize,POLICIES
+import signal
+from unittest.mock import patch
+from scale_v2 import DeadlineExceeded,generate,attempt,deadline_call,paired_difference,summarize,POLICIES
 
 class ScaleTests(unittest.TestCase):
     def test_frozen_design(self):
@@ -19,6 +21,24 @@ class ScaleTests(unittest.TestCase):
     def test_deadline(self):
         value,ms,timeout=deadline_call(lambda: time.sleep(.05),.005)
         self.assertIsNone(value);self.assertTrue(timeout);self.assertGreaterEqual(ms,0)
+    def test_alarm_during_timer_disarm(self):
+        real_setitimer=signal.setitimer
+        original_handler=signal.getsignal(signal.SIGALRM)
+        fired=False
+        def late_alarm(which,seconds,*args):
+            nonlocal fired
+            value=real_setitimer(which,seconds,*args)
+            if seconds==0 and not fired:
+                fired=True
+                raise DeadlineExceeded()
+            return value
+        with patch("scale_v2.signal.setitimer",side_effect=late_alarm):
+            value,_,timed_out=deadline_call(lambda: "finished",1)
+        self.assertTrue(fired)
+        self.assertTrue(timed_out)
+        self.assertIsNone(value)
+        self.assertEqual(signal.getsignal(signal.SIGALRM),original_handler)
+        self.assertEqual(signal.getitimer(signal.ITIMER_REAL),(0.,0.))
     def test_simple_fixed_goal(self):
         c={"size":5,"walls":[],"starts":[(0,0),(0,4)],"goals":[(4,0),(4,4)],
            "horizon":12,"mode":"planner","robots":2}

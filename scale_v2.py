@@ -77,16 +77,24 @@ def deadline_call(fn, seconds=LIMIT_SECONDS):
         raise DeadlineExceeded()
     previous = signal.signal(signal.SIGALRM, alarm)
     start = time.perf_counter_ns()
-    signal.setitimer(signal.ITIMER_REAL, seconds)
     try:
-        result = fn()
+        # Include arming and disarming inside the exception boundary. A one-shot
+        # alarm delivered while disarming is a timeout, never an aborted sweep.
+        try:
+            signal.setitimer(signal.ITIMER_REAL, seconds)
+            result = fn()
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
         timed_out = False
     except DeadlineExceeded:
         result, timed_out = None, True
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, previous)
-    return result, (time.perf_counter_ns()-start)/1e6, timed_out
+    elapsed_ms = (time.perf_counter_ns()-start)/1e6
+    if elapsed_ms >= seconds*1000:
+        result, timed_out = None, True
+    return result, elapsed_ms, timed_out
 
 def attempt(case, policy, seconds=LIMIT_SECONDS):
     grid = Grid(case["size"], case["size"], frozenset(case["walls"]))

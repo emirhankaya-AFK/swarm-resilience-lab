@@ -54,7 +54,11 @@
       49287029121,
       49287581743
     ],
-    "same_runner_reproduction_failure": 49286775173
+    "same_runner_reproduction_failure": 49286775173,
+    "additional_strict_failure": {
+      "run": 49288274193,
+      "differing_fields": 30
+    }
   },
   "gate49": {
     "run": 49287581743,
@@ -87,5 +91,10 @@
     "browser_native_packages": 42,
     "browser_python_packages": 4,
     "live": "pending accepted main"
+  },
+  "timer_race": {
+    "failed_run": 49288274205,
+    "fix": "Catch one-shot alarm during cancellation; retain timeouts with unchanged limits",
+    "regression": "test_alarm_during_timer_disarm"
   }
 }
