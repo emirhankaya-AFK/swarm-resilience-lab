@@ -75,13 +75,16 @@ See [academic technical report](docs/academic-report.md) and [source ledger](doc
 
 **[Live interactive demo](https://emirhankaya-afk.github.io/swarm-resilience-lab/)** — [verified public browser and file-hash evidence](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/runs/49282926573). The first published main revision passed 17 browser checks; the release workflow rechecks the accepted revision. See [release acceptance](docs/release-stage10.md) and [current public verification runs](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/workflows/live-verification.yml).
 
+## Prospective experiment
+
+A new hypothesis was [preregistered on main](docs/preregistered-energy-hypothesis.json) before execution. In 120 matched pairs, CBS full mission completion increased from 101/120 to 114/120 (+10.83 pp; paired 95% interval +5.83 to +16.67 pp). The predicted minimum +20 pp was **not supported**. [First experiment](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/runs/49286577503) and [recorded summary](docs/evidence/prospective-summary.json). The frozen original results remain unchanged.
+
 ## Verification
 
-Run the unit tests and regenerate the replay. CI verifies that the committed replay is reproducible, executes the seeded sweep, and runs Chromium smoke tests. The workflow artifact contains both replay files. For local browser tests:
+Run the unit tests and regenerate the replay. CI verifies that the committed replay is reproducible, executes the seeded sweep, and runs Chromium smoke tests. The workflow artifact contains both replay files. See the [dependency lock](docs/dependency-lock.md). For locked browser tests on Ubuntu 24.04 amd64:
 
 ```sh
-python -m pip install playwright==1.57.0
-python -m playwright install chromium
+bash dependencies/install-browser.sh
 python browser_test.py
 ```
 

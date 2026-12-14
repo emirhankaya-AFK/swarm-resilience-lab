@@ -20,3 +20,6 @@ release-static-evidence.json
 pages-build.json
 expected-main.txt
 swarm-interface-annotated.svg
+diagnostic-results.json
+prospective-results.json
+reproduction-evidence/

@@ -2,7 +2,7 @@ name: Preregistered prospective energy experiment
 on:
   push:
     branches: [v2-final-evidence]
-    paths: [prospective_study.py, .github/workflows/prospective-study.yml]
+    paths: [prospective_study.py]
 permissions:
   contents: read
 jobs:

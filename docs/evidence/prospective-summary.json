@@ -1,0 +1,40 @@
+{
+  "preregistered_commit": "ee9f733e815c3be0f249af3f891f0955f14aa608",
+  "first_run": 49286577503,
+  "first_commit": "e977fd81d595138016c63a5a6e49cc18d47c7606",
+  "locked_rerun": 49287029043,
+  "summary": {
+    "pairs": 120,
+    "difference": 0.10833333333333334,
+    "ci95": [
+      0.058333333333333334,
+      0.16666666666666666
+    ],
+    "supported": false,
+    "arms": {
+      "low": {
+        "successes": 101,
+        "timeouts": 0,
+        "credited_tasks": 333,
+        "categories": {
+          "completed": 101,
+          "transfer_energy": 13,
+          "unreachable_matching": 4,
+          "transfer_blocked": 1,
+          "blocked_goal": 1
+        }
+      },
+      "high": {
+        "successes": 114,
+        "timeouts": 0,
+        "credited_tasks": 346,
+        "categories": {
+          "completed": 114,
+          "unreachable_matching": 4,
+          "transfer_blocked": 1,
+          "blocked_goal": 1
+        }
+      }
+    }
+  }
+}
