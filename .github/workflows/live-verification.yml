@@ -23,7 +23,12 @@ jobs:
         run: |
           set -euo pipefail
           gh api repos/emirhankaya-AFK/swarm-resilience-lab/commits/main --jq .sha > expected-main.txt
-          gh api repos/emirhankaya-AFK/swarm-resilience-lab/pages/builds/latest > pages-build.json
+          # A main push and the Pages deployment are independent jobs. Wait for the exact build; never accept an older revision.
+          for i in $(seq 1 36); do
+            gh api repos/emirhankaya-AFK/swarm-resilience-lab/pages/builds/latest > pages-build.json
+            if python -c 'import json; p=json.load(open("pages-build.json")); assert p["status"]=="built" and p["commit"]==open("expected-main.txt").read().strip()' 2>/dev/null; then break; fi
+            sleep 5
+          done
           python - <<'PY'
           import json
           from pathlib import Path
@@ -44,4 +49,5 @@ jobs:
             pages-build.json
             release-static-evidence.json
             swarm-interface.png
+            swarm-interface-annotated.svg
           retention-days: 7

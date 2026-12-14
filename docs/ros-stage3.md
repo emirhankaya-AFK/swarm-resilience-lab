@@ -28,3 +28,14 @@ Reference documentation:
 - https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Static-Broadcaster-Py.html
 
 The first stage-3 CI attempt (49168715215) stopped before runtime validation: the unauthenticated GitHub releases/latest endpoint returned HTTP 403. The installer now pins ros2-apt-source 1.3.0, the version actually installed by the successful environment probe; no runtime assertion was removed or relaxed.
+
+## Tested TF frame forests
+
+```mermaid
+flowchart TD
+  map --> swarm_grid
+  odom0[robot_0/odom] --> base0[robot_0/base_link]
+  odom1[robot_1/odom] --> base1[robot_1/base_link]
+```
+
+The coordinator and physical simulation are separate test processes. No unverified map-to-odom localization transform is asserted. Stage 3 verifies the first edge; stage 5 verifies the two odometry transforms at measurement timestamps.

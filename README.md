@@ -16,6 +16,8 @@ python -m http.server 8000
 
 Open http://localhost:8000. The repository includes the generated four-scenario replay, so the static viewer can also be hosted directly. The web viewer replays computed JSON experiment traces and runs bounded local planning in a Web Worker for user-defined scenarios. Play, seek, switch scenarios/policies, import full experiment JSON and export the selected report.
 
+For an executable API example: `python planner_example.py` (runs both planners and independently validates the paths).
+
 ## Architecture
 
 - planner.py: space-time A*, bounded CBS, priority planning, vertex and edge-swap conflict checks.

@@ -20,6 +20,7 @@ jobs:
       - run: python benchmark.py --seed 2026 --cases 24 --output benchmark-results.json
       - run: python scale_v2.py --output scale-v2-results.json
       - run: python energy_experiments.py
+      - run: python planner_example.py
       - run: python research_figures.py
       - run: git diff --exit-code -- docs/evidence/results.svg
       - uses: actions/setup-node@v4
@@ -39,4 +40,5 @@ jobs:
             scale-v2-results.json
             energy-results.json
             swarm-interface.png
+            swarm-interface-annotated.svg
           retention-days: 7

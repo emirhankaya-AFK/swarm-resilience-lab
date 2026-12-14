@@ -14,6 +14,15 @@ Warehouse robots share space, have finite energy and can become unavailable. A s
 
 CBS searches a conflict tree at the high level and constrained single-agent paths below it [1]. Silver's decoupled cooperative planning searches space-time [2]; our baseline is a fixed order, not its more advanced hierarchical/windowed variants. Stern et al. distinguish conflict types, stay-at-target behavior, and objective functions [3]. We forbid vertex and swapping conflicts, use four-neighbor moves and waits, and retain goal occupancy. Their benchmark sources motivate our separately bounded external subset [4]. Gazebo Harmonic provides differential-drive and sensor mechanisms used for the virtual platform [5,6]. Full texts were not available for every paper; the source ledger explicitly records inspected sections and abstracts.
 
+The ROBOTIS multi-robot example [7] separates robots by namespaces and unique TF frame IDs. Our Harmonic test uses explicit per-robot topic names and separate frame IDs rather than the TurtleBot3 Humble launch stack.
+
+| Existing work | Project-specific implementation |
+|---|---|
+| CBS [1] | Bounded paired comparison and independently checked route cost |
+| Decoupled planning [2] | Fixed-order reservation baseline, not a new planning algorithm |
+| MAPF benchmark [3,4] | Fixed subset plus synthetic energy/fault strata |
+| Gazebo / TurtleBot3 [5–7] | Original two-robot SDF, pose-feedback tests and injected local command interlock |
+
 ## 3. System architecture and methods
 
 ```mermaid
@@ -21,7 +30,7 @@ flowchart TD
   A[Scenario / task allocation] --> B[Space-time A* / CBS / priority]
   B --> C[Discrete mission and independent verifier]
   C --> D[ROS 2 scenario, result, Path and Trigger]
-  D --> E[Gazebo integration test and pose feedback]
+  B --> E[Separate fixed-goal Gazebo integration test and pose feedback]
   E --> F[LiDAR, odometry, TF, joint telemetry]
   F --> G[Energy estimator and fault interlock]
   C --> H[JSON evidence and benchmark statistics]
@@ -62,4 +71,4 @@ The fixed-goal study exposes a coverage/cost tradeoff; the mission study's match
 
 Run python -m unittest discover -s tests -v, python experiments.py, python scale_v2.py, python sensitivity_v2.py, and python energy_experiments.py on a supported Linux system. Run the ROS/Gazebo workflows for actual simulation evidence. Open the browser viewer using python -m http.server 8000; edit a scenario, run three policies, seek to the fault, inspect task/energy outcomes, export and reimport. Discuss the lower bounded CBS coverage, lower paired cost, and the negative results before showing fault recovery.
 
-The evidence ledger [verified-summary.json](evidence/verified-summary.json) stores exact CI-log summaries and commit/run provenance. Raw archives are linked through those run IDs and may expire according to GitHub retention; scripts reproduce the protocol, but wall deadlines can change outcomes across runners. [Stage 8 actual interface capture and test artifact](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/runs/49179174399) shows the implemented UI. See the [source ledger](source-ledger.md) for references [1]–[6] and inspection scope. No external map or third-party asset is relicensed as project MIT content.
+The evidence ledger [verified-summary.json](evidence/verified-summary.json) stores exact CI-log summaries and commit/run provenance. Raw archives are linked through those run IDs and may expire according to GitHub retention; scripts reproduce the protocol, but wall deadlines can change outcomes across runners. [Stage 8 actual interface capture and test artifact](https://github.com/emirhankaya-AFK/swarm-resilience-lab/actions/runs/49179174399) shows the implemented UI. See the [source ledger](source-ledger.md) for references [1]–[7] and inspection scope. No external map or third-party asset is relicensed as project MIT content.

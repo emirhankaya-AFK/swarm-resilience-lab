@@ -19,3 +19,4 @@ external-benchmark-results.json
 release-static-evidence.json
 pages-build.json
 expected-main.txt
+swarm-interface-annotated.svg

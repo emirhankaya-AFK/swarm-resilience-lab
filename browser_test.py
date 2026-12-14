@@ -1,4 +1,4 @@
-import json,unittest,os
+import json,unittest,os,base64,struct
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
@@ -84,9 +84,48 @@ class BrowserTests(unittest.TestCase):
         expect(self.page.locator('#map')).to_be_visible()
         self.page.locator('#reset').click()
         self.assertTrue(self.page.locator('#map').evaluate('c=>c.width>16&&c.height>16&&c.getContext("2d").getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)'))
+    def test_oversized_import(self):
+        self.page.locator('#upload').set_input_files({'name':'oversized.json','mimeType':'application/json','buffer':b' '*5000001})
+        expect(self.page.locator('#status')).to_contain_text('Maximum file size')
+        expect(self.page.locator('#completed')).to_have_text('2 / 2')
+    def test_custom_endpoints(self):
+        self.page.locator('#custom-width').fill('4')
+        self.page.locator('#custom-height').fill('4')
+        self.page.locator('#custom-starts').fill('[[0,0],[0,3]]')
+        self.page.locator('#custom-tasks').fill('[[3,0],[3,3]]')
+        self.page.locator('#custom-fault-robot').fill('')
+        self.page.locator('#calculate').click()
+        expect(self.page.locator('#editor-status')).to_have_text('Computed locally: all three policies.',timeout=12000)
+        expect(self.page.locator('#completed')).to_have_text('2 / 2')
+        expect(self.page.locator('#robots')).to_contain_text('(0, 3)')
+    def test_keyboard_tab_workflow(self):
+        def tab_to(target):
+            for _ in range(50):
+                if self.page.evaluate('document.activeElement.id')==target:return
+                self.page.keyboard.press('Tab')
+            self.fail('Control unreachable using Tab: '+target)
+        tab_to('calculate');self.page.keyboard.press('Enter')
+        expect(self.page.locator('#editor-status')).to_have_text('Computed locally: all three policies.',timeout=12000)
+        tab_to('time');self.page.keyboard.press('End')
+        expect(self.page.locator('#robots')).to_contain_text('STOPPED')
+        tab_to('reset');self.page.keyboard.press('Enter')
+        expect(self.page.locator('#tick')).to_have_text('0 / 6')
+        tab_to('export')
+        with self.page.expect_download() as d:self.page.keyboard.press('Enter')
+        self.assertEqual(json.loads(d.value.path().read_text())['schema_version'],1)
     def test_actual_ui_screenshot(self):
         self.page.locator('#calculate').click()
         expect(self.page.locator('#editor-status')).to_have_text('Computed locally: all three policies.',timeout=12000)
         self.page.locator('#time').focus();self.page.keyboard.press('End')
-        self.page.screenshot(path=str(ROOT/'swarm-interface.png'),full_page=True)
+        image=self.page.screenshot(path=str(ROOT/'swarm-interface.png'),full_page=True)
+        w,h=struct.unpack('>II',image[16:24])
+        encoded=base64.b64encode(image).decode('ascii')
+        labels=[('custom-width','1  Custom map and endpoints'),('calculate','2  Local comparison'),('map','3  Mission replay'),('robots','4  Robot state and energy'),('comparison','5  Policy results')]
+        annotations=[]
+        for id,label in labels:
+            box=self.page.locator('#'+id).evaluate('(e)=>{const r=e.getBoundingClientRect();return {x:r.x+window.scrollX,y:r.y+window.scrollY}}')
+            y=max(30,min(h-20,box['y']+12))
+            annotations.append(f'<path d="M {w+8} {y} H {max(5,box["x"]):.1f}" stroke="#b45309" stroke-width="2" fill="none"/><text x="{w+16}" y="{y-5}" font-family="sans-serif" font-size="16" fill="#172033">{label}</text>')
+        svg=f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w+320}" height="{h}" viewBox="0 0 {w+320} {h}"><rect width="100%" height="100%" fill="white"/><image width="{w}" height="{h}" href="data:image/png;base64,{encoded}"/>{"".join(annotations)}</svg>'
+        (ROOT/'swarm-interface-annotated.svg').write_text(svg)
 if __name__=='__main__':unittest.main(verbosity=2)
