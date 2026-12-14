@@ -1,0 +1,28 @@
+name: Preregistered prospective energy experiment
+on:
+  push:
+    branches: [v2-final-evidence]
+    paths: [prospective_study.py, .github/workflows/prospective-study.yml]
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - run: |
+          git merge-base --is-ancestor ee9f733e815c3be0f249af3f891f0955f14aa608 origin/main
+          git diff --exit-code ee9f733e815c3be0f249af3f891f0955f14aa608 -- docs/preregistered-energy-hypothesis.json
+          python prospective_study.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prospective-study
+          path: prospective-results.json
+          retention-days: 7
